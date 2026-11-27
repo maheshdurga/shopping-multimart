@@ -121,7 +121,7 @@ input, select, textarea {
 
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  max-width:1500px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 24px;
@@ -157,7 +157,10 @@ input, select, textarea {
   z-index: 1000;
   transition: all 0.25s ease;
 }
-
+header.site-header.scrolled {
+    border-image: linear-gradient(90deg, #C0E1D2, #9FA0FF, #DC9B9B) 1;
+    border-bottom: 1px solid #a39536f0;
+}
 /* Top Utility Bar */
 .header-top-utility-bar {
   background: #FCFBF7;
@@ -1193,7 +1196,7 @@ body.wallet-modal-open {
    CATEGORY SHOWCASE SECTION (Section 10)
    ========================================================================== */
 .section-padding {
-  padding: 70px 0;
+  padding: 40px 0;
 }
 
 .section-head-row {
@@ -1204,7 +1207,9 @@ body.wallet-modal-open {
   gap: 20px;
   flex-wrap: wrap;
 }
-
+section.section-padding.trending-essentials-section {
+    background: #e5f6ff !important;
+}
 .section-head-row .title-group h2 {
   font-size: 2.2rem;
   font-weight: 800;
@@ -1578,7 +1583,7 @@ body.wallet-modal-open {
 }
 
 .btn-card-navy:hover {
-  background: #282D5C;
+  background: #E64800;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(25, 28, 56, 0.25);
 }

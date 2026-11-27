@@ -887,7 +887,7 @@ const TopCategoriesManager = {
     top_deals: {
       title: "Top Deals Showcase",
       badge: "Exclusive Deals",
-      productIds: ["p1", "p2", "p5", "p8", "p11", "p6"],
+      productIds: ["p1", "p2", "p5", "p8", "p11", "p6", "p4", "p13"],
       description: "Handpicked premium artifacts with special seasonal discounts"
     },
     grocery: {
