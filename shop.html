@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All Artifacts — MultiMart Studio</title>
+  <meta name="description" content="Discover acoustics, architectural lighting, handcrafted ceramics, and ergonomic desk gear. Filter by category, price, and rating.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
+  <!-- SITE HEADER (Matching Reference Image) -->
+  <header class="site-header">
+    <!-- Top Utility Bar -->
+    <div class="header-top-utility-bar">
+      <div class="container utility-bar-inner">
+        <div class="utility-left-note">
+          <span>✨ Free carbon-neutral express delivery on orders above $50</span>
+        </div>
+        <div class="utility-right-items">
+          <!-- Language Selector -->
+          <div class="lang-selector-dropdown" id="lang-selector">
+            <button class="lang-trigger-btn" type="button" aria-expanded="false" aria-label="Select Language">
+              <span>ENG</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="lang-menu" id="lang-menu">
+              <button type="button" class="lang-item active" data-lang="ENG">English (ENG)</button>
+              <button type="button" class="lang-item" data-lang="ESP">Español (ESP)</button>
+              <button type="button" class="lang-item" data-lang="FRA">Français (FRA)</button>
+              <button type="button" class="lang-item" data-lang="DEU">Deutsch (DEU)</button>
+              <button type="button" class="lang-item" data-lang="ARA">العربية (ARA)</button>
+            </div>
+          </div>
+
+          <span class="utility-divider">|</span>
+
+          <!-- Notification Bell -->
+          <button class="utility-icon-btn bell-btn" id="header-bell-btn" type="button" aria-label="Notifications" title="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FEB61D" stroke="#FEB61D" stroke-width="1.5">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="utility-dot"></span>
+          </button>
+
+          <!-- User Profile -->
+          <button class="utility-icon-btn user-btn" id="header-user-btn" type="button" aria-label="My Account" title="My Account">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#78AC4D" stroke="#78AC4D" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+
+          <!-- Settings Cog -->
+          <button class="utility-icon-btn gear-btn" id="header-gear-btn" type="button" aria-label="Settings" title="Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#F86B0F" stroke="#F86B0F" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header Row -->
+    <div class="container header-main-row">
+      <!-- Left: Brand Logo -->
+      <a href="index.html" class="brand-logo-wrap" aria-label="MultiMart Home">
+        <img src="assets/images/logo.png" alt="MultiMart Everything In One Place" class="brand-logo-img">
+      </a>
+
+      <!-- Center Stack: Nav Links on top, Search Bar on bottom -->
+      <div class="header-center-stack">
+        <!-- Navigation Links -->
+        <nav class="header-nav-links" aria-label="Main Navigation">
+          <a href="index.html" class="header-nav-item">Home</a>
+          <a href="shop.html" class="header-nav-item active">Shop</a>
+          <a href="shop.html?filter=new" class="header-nav-item">New Arrivals</a>
+          <a href="shop.html?filter=bestseller" class="header-nav-item">Best Sellers</a>
+          <a href="offers.html" class="header-nav-item">Offers</a>
+          <a href="index.html#newsletter-section" class="header-nav-item">Contact</a>
+        </nav>
+
+        <!-- Search Bar Form matching Reference Image -->
+        <form class="header-search-form" id="header-search-form" onsubmit="event.preventDefault(); window.executeHeaderSearch();">
+          <div class="header-search-input-box">
+            <svg class="header-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="header-search-input" class="header-search-input" placeholder="Search..." autocomplete="off" spellcheck="false">
+            <button type="button" id="header-search-clear" class="header-search-clear" style="display:none;" aria-label="Clear Search">&times;</button>
+
+            <!-- Real-time Live Dropdown Results -->
+            <div id="header-search-dropdown" class="header-search-dropdown" style="display:none;"></div>
+          </div>
+          <button type="submit" id="header-search-submit" class="header-search-btn">Search</button>
+        </form>
+      </div>
+
+      <!-- Right: Action Cards matching Reference Image -->
+      <div class="header-action-cards">
+        <!-- Wallet Card Button (Green) -->
+        <button class="header-card-btn wallet-card-btn" id="header-wallet-btn" type="button" aria-label="Wallet & Rewards" title="My MultiMart Wallet">
+          <svg class="wallet-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#78AC4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path>
+            <path d="M16 3H6a2 2 0 0 0-2 2v2"></path>
+            <circle cx="17.5" cy="14" r="1.5" fill="#78AC4D"></circle>
+          </svg>
+        </button>
+
+        <!-- Liked / Wishlist Card Button (Rose/Red) with Dynamic Badge -->
+        <a href="wishlist.html" class="header-card-btn wishlist-card-btn header-wishlist-btn" id="header-wishlist-btn" aria-label="Liked Products Wishlist" title="My Liked Products">
+          <svg class="wishlist-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="header-card-badge wishlist-card-badge wishlist-badge">0</span>
+        </a>
+
+        <!-- Cart Card Button (Orange) with Dynamic Badge -->
+        <button class="header-card-btn cart-card-btn header-cart-btn cart-drawer-trigger" id="header-cart-btn" type="button" aria-label="Shopping Cart" title="View Cart">
+          <svg class="cart-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F86B0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1.2" fill="#F86B0F"></circle>
+            <circle cx="20" cy="21" r="1.2" fill="#F86B0F"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="header-card-badge cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="action-icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS & BANNER -->
+  <div style="background: var(--c-soft-green); border-bottom: 1px solid var(--c-border); padding: 24px 0;">
+    <div class="container">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--c-muted); margin-bottom: 8px;">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span style="color: var(--c-dark); font-weight: 600;">Shop Catalog</span>
+      </div>
+      <h1 style="font-size: 2.2rem; font-weight: 850; color: var(--c-dark);" id="shop-page-title">Curated Artifact Catalog</h1>
+      <p style="color: var(--c-muted); max-width: 600px; font-size: 0.95rem;">
+        Explore our complete series of industrial craft, acoustic instruments, ambient lamps, and tactile workspace objects.
+      </p>
+    </div>
+  </div>
+
+  <!-- SHOP MAIN CONTAINER -->
+  <main class="container">
+    <div class="shop-layout-grid">
+      <!-- SIDEBAR FILTERS -->
+      <aside class="shop-sidebar">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--c-dark);">Filters</h3>
+          <button id="reset-filters-btn" style="font-size: 0.82rem; color: var(--c-dusty-pink); font-weight: 650;">Reset All</button>
+        </div>
+
+        <!-- Category Checkboxes -->
+        <div class="filter-group">
+          <h4 class="filter-title">Category</h4>
+          <div class="filter-checkbox-list">
+            <label class="filter-checkbox-item">
+              <span><input type="checkbox" name="cat" value="all" checked id="cat-all"> All Categories</span>
+            </label>
+            <label class="filter-checkbox-item">
+              <span><input type="checkbox" name="cat" value="acoustics"> Acoustics &amp; Sound</span>
+              <span class="count" style="color: var(--c-muted); font-size: 0.8rem;">(3)</span>
+            </label>
+            <label class="filter-checkbox-item">
+              <span><input type="checkbox" name="cat" value="living"> Living &amp; Lighting</span>
+              <span class="count" style="color: var(--c-muted); font-size: 0.8rem;">(2)</span>
+            </label>
+            <label class="filter-checkbox-item">
+              <span><input type="checkbox" name="cat" value="ceramics"> Ceramics &amp; Ritual</span>
+              <span class="count" style="color: var(--c-muted); font-size: 0.8rem;">(2)</span>
+            </label>
+            <label class="filter-checkbox-item">
+              <span><input type="checkbox" name="cat" value="workspace"> Workspace &amp; Desk</span>
+              <span class="count" style="color: var(--c-muted); font-size: 0.8rem;">(3)</span>
+            </label>
+            <label class="filter-checkbox-item">
+              <span><input type="checkbox" name="cat" value="accessories"> Accessories &amp; Bags</span>
+              <span class="count" style="color: var(--c-muted); font-size: 0.8rem;">(2)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Range Slider -->
+        <div class="filter-group">
+          <h4 class="filter-title">Max Price: <span id="price-slider-display">$250</span></h4>
+          <input type="range" class="price-range-slider" id="price-range" min="30" max="300" step="5" value="300">
+          <div class="price-range-labels">
+            <span>$30</span>
+            <span>$300</span>
+          </div>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Customer Rating</h4>
+          <div class="filter-checkbox-list">
+            <label class="filter-checkbox-item">
+              <span><input type="radio" name="rating-filter" value="0" checked> Any Rating</span>
+            </label>
+            <label class="filter-checkbox-item">
+              <span><input type="radio" name="rating-filter" value="4.8"> 4.8 &amp; Up ★★★★★</span>
+            </label>
+            <label class="filter-checkbox-item">
+              <span><input type="radio" name="rating-filter" value="4.5"> 4.5 &amp; Up ★★★★☆</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Quick Special Filters -->
+        <div class="filter-group">
+          <h4 class="filter-title">Special Highlights</h4>
+          <div class="filter-checkbox-list">
+            <label class="filter-checkbox-item">
+              <span><input type="checkbox" id="filter-bestseller"> Best Sellers Only</span>
+            </label>
+            <label class="filter-checkbox-item">
+              <span><input type="checkbox" id="filter-sale"> On Discount Sale</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CATALOG VIEW -->
+      <section class="shop-catalog-area">
+        <!-- Toolbar -->
+        <div class="shop-toolbar">
+          <span class="shop-results-count" id="shop-results-count">Showing 12 curated pieces</span>
+
+          <div class="shop-sort-wrap">
+            <label for="shop-sort-select" style="font-size: 0.88rem; font-weight: 600; color: var(--c-muted);">Sort By:</label>
+            <select id="shop-sort-select" class="shop-sort-select">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Customer Rated</option>
+              <option value="newest">Newest Releases</option>
+            </select>
+
+            <!-- Grid vs List View -->
+            <div class="view-mode-toggle">
+              <button class="view-mode-btn active" id="view-mode-grid" title="Grid View" aria-label="Grid View">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              </button>
+              <button class="view-mode-btn" id="view-mode-list" title="List View" aria-label="List View">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid Container -->
+        <div class="products-grid" id="shop-products-grid">
+          <!-- Populated by shop filtering logic -->
+        </div>
+
+        <!-- Empty state when zero products match -->
+        <div id="shop-empty-state" class="search-empty-state" style="display: none; background: var(--c-surface); border-radius: var(--radius-lg); border: 1px solid var(--c-border); padding: 60px 20px;">
+          <div class="empty-icon-wrap">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--c-periwinkle)" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+          </div>
+          <h3>No products match these criteria</h3>
+          <p>Try widening your price range or clearing category filters to discover more items.</p>
+          <button class="btn-rocket" onclick="resetAllShopFilters()">
+            <span>Reset All Filters</span>
+            <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <!-- SITE FOOTER (From Reference Image - Deala Theme) -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      
+      <!-- Top Row: Brand Info & Live Stats -->
+      <div class="footer-top-row">
+        <!-- Brand Info -->
+        <div class="footer-brand-info">
+          <a href="index.html" class="footer-brand-logo-link" aria-label="MultiMart Home">
+            <img src="assets/images/logo.png" alt="MultiMart Everything In One Place" class="footer-brand-logo-img">
+          </a>
+          <p class="footer-brand-tagline">
+            We offer top deals, coupons, and cashback to help you save more
+          </p>
+        </div>
+
+        <!-- Right: 3 Stats Counters with Vertical Dividers & Count-Up Animation -->
+        <div class="footer-stats-wrap">
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="12450" data-suffix="+">12,450+</div>
+            <div class="stat-label">Total Coupons</div>
+          </div>
+          <div class="footer-stat-divider"></div>
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="8320" data-suffix="+">8,320+</div>
+            <div class="stat-label">Cashback Users</div>
+          </div>
+          <div class="footer-stat-divider"></div>
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="98000" data-suffix="+">98,000+</div>
+            <div class="stat-label">Deals Claimed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Divider Line -->
+      <div class="footer-divider-line"></div>
+
+      <!-- Middle 4 Columns Grid -->
+      <div class="footer-columns-grid">
+        
+        <!-- Column 1: Contact -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <a href="tel:3165550116" class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <span>(316) 555-0116</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:infodeala@demo.com" class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <span>infodeala@demo.com</span>
+              </a>
+            </li>
+            <li>
+              <div class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <span>123 Main Street, City, Country</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">About</a></li>
+            <li><a href="offers.html">Browse Coupon</a></li>
+            <li><a href="shop.html">Stores</a></li>
+            <li><a href="offers.html">Insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Categories -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Categories</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=fashion">Fashion</a></li>
+            <li><a href="shop.html?category=entertainment">Entertainment</a></li>
+            <li><a href="shop.html?category=electronics">Electronics</a></li>
+            <li><a href="shop.html?category=food">Dining</a></li>
+            <li><a href="shop.html?category=beauty">Beauty</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="footer-col footer-newsletter-col">
+          <h4 class="footer-col-title">Newsletter</h4>
+          <p class="footer-newsletter-desc">Subscribe our newsletter to get our latest update &amp; news</p>
+          <form class="footer-newsletter-capsule" onsubmit="event.preventDefault(); if(typeof showToast==='function') showToast('Thank you for subscribing!', 'success');">
+            <input type="email" placeholder="Email Address" required aria-label="Email Address">
+            <button type="submit" class="footer-newsletter-send-btn" aria-label="Subscribe">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar: Copyright & Payment Strip -->
+      <div class="footer-bottom-bar">
+        <div class="footer-copyright">
+          Copyright &copy; 2025 Deala. All rights reserved.
+        </div>
+        <div class="footer-payments-wrap">
+          <img src="assets/images/footer-payment-methods@2x.png" alt="Accepted Payment Methods: Discover, Visa, Mastercard, Diners, Amex, Stripe, Maestro, PayPal, Google Pay" class="footer-payment-img" width="242" height="19">
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- SHARED MODALS & DRAWERS -->
+  <!-- Spin Wheel Trigger & Drawer -->
+  <aside class="spin-wheel-floating-trigger" id="spin-wheel-trigger" title="Try your luck & win instant discount!">
+    <svg class="trigger-wheel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+    <span class="trigger-text">🎁 SPIN &amp; WIN</span>
+  </aside>
+  <div class="spin-wheel-backdrop" id="wheel-backdrop"></div>
+  <div class="spin-wheel-drawer" id="spin-wheel-drawer">
+    <div class="wheel-drawer-header">
+      <div>
+        <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 750; color: var(--c-periwinkle);">Exclusive Rewards</span>
+        <h3>Lucky Discount Wheel</h3>
+      </div>
+      <button class="wheel-drawer-close" id="spin-wheel-close">&times;</button>
+    </div>
+    <div class="wheel-stage-wrap">
+      <div class="wheel-pointer"></div>
+      <canvas id="wheel-canvas" width="320" height="320"></canvas>
+    </div>
+    <div class="wheel-action-box">
+      <button class="btn-rocket wheel-spin-btn" id="wheel-spin-action">
+        <span>Spin To Win!</span>
+        <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p class="wheel-disclaimer">Coupon applied directly at checkout.</p>
+    </div>
+  </div>
+  <div class="wheel-win-modal" id="wheel-win-modal">
+    <canvas class="wheel-confetti-canvas" id="wheel-confetti-canvas"></canvas>
+    <div class="wheel-win-card">
+      <div class="win-icon-burst">🎉</div>
+      <h2>Congratulations!</h2>
+      <p id="win-coupon-desc" style="color: var(--c-muted); font-size: 1.05rem;">You unlocked a discount coupon!</p>
+      <div class="win-coupon-display">
+        <span class="win-coupon-code" id="win-coupon-code">PRODEX20</span>
+      </div>
+      <button class="btn-rocket win-copy-btn" id="win-coupon-copy-btn">
+        <span>Copy Coupon &amp; Apply</span>
+        <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div style="margin-top: 14px;">
+        <button class="btn-secondary" id="win-modal-close" style="width: 100%;">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-modal-container">
+      <div class="search-header-bar">
+        <div class="search-bar-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <input type="text" id="search-main-input" class="search-main-input" placeholder="Search handcrafted artifacts, acoustics, ceramics..." autocomplete="off">
+        <button class="search-clear-btn" id="search-input-clear">&times;</button>
+        <button class="search-close-btn" id="search-overlay-close">ESC</button>
+      </div>
+      <div class="search-modal-body">
+        <div id="search-pre-query-area">
+          <div id="search-recent-box"></div>
+          <div id="search-suggestions-box"></div>
+        </div>
+        <div id="search-live-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Your Bag</h3>
+      <button class="cart-drawer-close" id="cart-drawer-close">&times;</button>
+    </div>
+    <div class="cart-drawer-body">
+      <div id="cart-drawer-empty" class="cart-drawer-empty">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <h4>Your shopping bag is empty</h4>
+        <p>Explore our curated releases and discover timeless design.</p>
+      </div>
+      <div id="cart-drawer-items"></div>
+    </div>
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="drawer-coupon-box">
+        <input type="text" id="drawer-coupon-input" placeholder="Promo coupon code...">
+        <button id="drawer-coupon-btn">Apply</button>
+      </div>
+      <div class="drawer-totals-box">
+        <div class="drawer-totals-row"><span>Subtotal</span><span id="drawer-subtotal">$0</span></div>
+        <div class="drawer-totals-row" id="drawer-discount-row" style="display: none; color: var(--c-dusty-pink);"><span>Discount</span><span id="drawer-discount">-$0</span></div>
+        <div class="drawer-totals-row highlight"><span>Estimated Total</span><span id="drawer-total">$0</span></div>
+      </div>
+      <a href="cart.html" class="btn-rocket cart-drawer-checkout-btn">
+        <span>Proceed to Checkout</span>
+        <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="quick-view-modal" id="quick-view-modal">
+    <div class="qv-modal-box">
+      <button class="qv-close-btn" id="quick-view-close">&times;</button>
+      <div id="quick-view-body"></div>
+    </div>
+  </div>
+
+  <!-- Wallet & Rewards Modal -->
+  <div class="wallet-modal" id="wallet-modal">
+    <div class="wallet-modal-backdrop" id="wallet-modal-backdrop"></div>
+    <div class="wallet-modal-card">
+      <div class="wallet-modal-header">
+        <div class="wallet-title-wrap">
+          <span class="wallet-badge-bubble">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#78AC4D">
+              <rect x="2" y="4" width="20" height="16" rx="4" fill="#78AC4D"></rect>
+              <path d="M17 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z" fill="#FFFFFF"></path>
+              <path d="M2 9h20" stroke="#FFFFFF" stroke-width="1.5"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>MultiMart Wallet</h3>
+            <p>Store Credits &amp; Exclusive Vouchers</p>
+          </div>
+        </div>
+        <button type="button" class="wallet-close-btn" id="wallet-close-btn">&times;</button>
+      </div>
+      <div class="wallet-balance-box">
+        <span class="wallet-bal-label">Active Store Credit</span>
+        <div class="wallet-bal-amount">$50.00</div>
+        <div class="wallet-coins-pill">✨ 500 MultiMart Coins Ready to Redeem</div>
+      </div>
+      <div class="wallet-coupons-sec">
+        <h4>Available Discount Vouchers</h4>
+        <div class="wallet-coupons-grid">
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">MINT10</span>
+              <span class="voucher-desc">10% OFF Storewide</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="MINT10">Apply</button>
+          </div>
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">FREESHIP</span>
+              <span class="voucher-desc">Free Express Carbon-Neutral Shipping</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="FREESHIP">Apply</button>
+          </div>
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">PRODEX25</span>
+              <span class="voucher-desc">$25 OFF Orders above $150</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="PRODEX25">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+  <div class="mobile-menu-drawer" id="mobile-menu-drawer">
+    <div class="mobile-drawer-header">
+      <img src="assets/images/logo.png" alt="MultiMart" style="height: 28px;">
+      <button class="wheel-drawer-close" id="mobile-menu-close">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="shop.html" class="mobile-nav-link">Shop All</a>
+      <a href="shop.html?filter=new" class="mobile-nav-link">New Arrivals</a>
+      <a href="shop.html?filter=bestseller" class="mobile-nav-link">Best Sellers</a>
+      <a href="offers.html" class="mobile-nav-link">Offers &amp; Deals</a>
+      <a href="wishlist.html" class="mobile-nav-link">Saved Wishlist</a>
+      <a href="cart.html" class="mobile-nav-link">Shopping Bag</a>
+    </nav>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Shop Page Interactive Filtering Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("shop-products-grid");
+      const emptyState = document.getElementById("shop-empty-state");
+      const countEl = document.getElementById("shop-results-count");
+      const sortSelect = document.getElementById("shop-sort-select");
+      const priceSlider = document.getElementById("price-range");
+      const priceDisplay = document.getElementById("price-slider-display");
+      const catCheckboxes = document.querySelectorAll("input[name='cat']");
+      const ratingRadios = document.querySelectorAll("input[name='rating-filter']");
+      const bestSellerCheck = document.getElementById("filter-bestseller");
+      const saleCheck = document.getElementById("filter-sale");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const gridViewBtn = document.getElementById("view-mode-grid");
+      const listViewBtn = document.getElementById("view-mode-list");
+
+      // Check URL search parameters (e.g. ?category=acoustics, ?filter=new, ?q=headphones)
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialCat = urlParams.get("category");
+      const initialFilter = urlParams.get("filter");
+      const initialQuery = (urlParams.get("q") || "").trim().toLowerCase();
+
+      if (initialCat) {
+        catCheckboxes.forEach(cb => {
+          if (cb.value === initialCat) {
+            cb.checked = true;
+            document.getElementById("cat-all").checked = false;
+          } else if (cb.value === "all") {
+            cb.checked = false;
+          }
+        });
+      }
+
+      if (initialFilter === "bestseller" && bestSellerCheck) {
+        bestSellerCheck.checked = true;
+      }
+
+      function getSelectedCategories() {
+        const checked = Array.from(catCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+        if (checked.includes("all") || checked.length === 0) return "all";
+        return checked;
+      }
+
+      function filterAndRender() {
+        if (typeof PRODUCTS === "undefined") return;
+
+        const selectedCats = getSelectedCategories();
+        const maxPrice = parseFloat(priceSlider.value);
+        const minRating = parseFloat(document.querySelector("input[name='rating-filter']:checked").value);
+        const onlyBestSeller = bestSellerCheck ? bestSellerCheck.checked : false;
+        const onlySale = saleCheck ? saleCheck.checked : false;
+        const sortMode = sortSelect.value;
+
+        let results = PRODUCTS.filter(p => {
+          // Category filter
+          if (selectedCats !== "all" && !selectedCats.includes(p.categorySlug)) {
+            return false;
+          }
+          // Price filter
+          if (p.price > maxPrice) {
+            return false;
+          }
+          // Rating filter
+          if (p.rating < minRating) {
+            return false;
+          }
+          // Best seller
+          if (onlyBestSeller && p.badgeType !== "bestseller") {
+            return false;
+          }
+          // Sale
+          if (onlySale && (!p.discount || p.discount <= 0)) {
+            return false;
+          }
+          // URL filter=new
+          if (initialFilter === "new" && (!p.isNew && p.badgeType !== "new")) {
+            return false;
+          }
+          // URL search query filter
+          if (initialQuery) {
+            const matches = p.title.toLowerCase().includes(initialQuery) ||
+                            p.description.toLowerCase().includes(initialQuery) ||
+                            p.category.toLowerCase().includes(initialQuery) ||
+                            p.categorySlug.toLowerCase().includes(initialQuery);
+            if (!matches) return false;
+          }
+          return true;
+        });
+
+        // Sorting
+        if (sortMode === "price-asc") {
+          results.sort((a, b) => a.price - b.price);
+        } else if (sortMode === "price-desc") {
+          results.sort((a, b) => b.price - a.price);
+        } else if (sortMode === "rating-desc") {
+          results.sort((a, b) => b.rating - a.rating);
+        } else if (sortMode === "newest") {
+          results.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+        }
+
+        // Render results
+        if (results.length === 0) {
+          grid.innerHTML = "";
+          emptyState.style.display = "block";
+          countEl.textContent = initialQuery ? `Showing 0 results for "${urlParams.get('q')}"` : "Showing 0 pieces";
+        } else {
+          emptyState.style.display = "none";
+          countEl.textContent = initialQuery 
+            ? `Showing ${results.length} results for "${urlParams.get('q')}"`
+            : `Showing ${results.length} curated ${results.length === 1 ? 'piece' : 'pieces'}`;
+          grid.innerHTML = results.map(p => createProductCardHTML(p)).join("");
+        }
+
+        // Reconnect tilt and wishlist states
+        if (typeof MotionEngine !== "undefined") MotionEngine.initCardTilt();
+        if (typeof Wishlist !== "undefined") Wishlist.syncHeartButtons();
+      }
+
+      // Event Listeners
+      priceSlider.addEventListener("input", (e) => {
+        priceDisplay.textContent = `$${e.target.value}`;
+        filterAndRender();
+      });
+
+      catCheckboxes.forEach(cb => {
+        cb.addEventListener("change", (e) => {
+          if (e.target.value === "all" && e.target.checked) {
+            catCheckboxes.forEach(other => { if (other.value !== "all") other.checked = false; });
+          } else if (e.target.value !== "all" && e.target.checked) {
+            document.getElementById("cat-all").checked = false;
+          }
+          filterAndRender();
+        });
+      });
+
+      ratingRadios.forEach(r => r.addEventListener("change", filterAndRender));
+      if (bestSellerCheck) bestSellerCheck.addEventListener("change", filterAndRender);
+      if (saleCheck) saleCheck.addEventListener("change", filterAndRender);
+      if (sortSelect) sortSelect.addEventListener("change", filterAndRender);
+
+      window.resetAllShopFilters = () => {
+        document.getElementById("cat-all").checked = true;
+        catCheckboxes.forEach(cb => { if (cb.value !== "all") cb.checked = false; });
+        priceSlider.value = 300;
+        priceDisplay.textContent = "$300";
+        document.querySelector("input[name='rating-filter'][value='0']").checked = true;
+        if (bestSellerCheck) bestSellerCheck.checked = false;
+        if (saleCheck) saleCheck.checked = false;
+        sortSelect.value = "featured";
+        filterAndRender();
+      };
+
+      if (resetBtn) resetBtn.addEventListener("click", resetAllShopFilters);
+
+      // Grid vs List mode
+      if (gridViewBtn && listViewBtn) {
+        gridViewBtn.addEventListener("click", () => {
+          gridViewBtn.classList.add("active");
+          listViewBtn.classList.remove("active");
+          grid.classList.remove("list-view");
+        });
+
+        listViewBtn.addEventListener("click", () => {
+          listViewBtn.classList.add("active");
+          gridViewBtn.classList.remove("active");
+          grid.classList.add("list-view");
+        });
+      }
+
+      filterAndRender();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+/* ============================================================
+   NEW PRODUCT POPUP MODAL (css/popup.css)
+   ============================================================ */
+
+/* Lock page scrolling while popup is open */
+html.popup-open,
+html.popup-open body {
+  overflow: hidden !important;
+}
+
+/* Backdrop */
+.np-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999990;
+  background: rgba(11, 42, 85, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.np-popup-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Centered White Card */
+.np-popup-card {
+  position: relative;
+  width: 90%;
+  max-width: 520px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(11, 42, 85, 0.28), 0 8px 24px rgba(0, 0, 0, 0.14);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+  outline: none;
+}
+
+.np-popup-backdrop.is-open .np-popup-card {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Round Close (X) Button in Top-Right */
+.np-popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0B2A55;
+  box-shadow: 0 4px 12px rgba(11, 42, 85, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.np-popup-close:hover {
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+.np-popup-close:focus-visible {
+  outline: 2px solid #1190D0;
+  outline-offset: 2px;
+}
+
+/* Product Image Wrapper (16:10 Ratio, Rounded Top Corners) */
+.np-popup-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #F3F6FA;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.np-popup-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Small Orange "NEW" Badge on Top-Left of Image */
+.np-popup-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: #F98E1F;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(249, 142, 31, 0.35);
+}
+
+/* Card Body */
+.np-popup-body {
+  padding: 24px 28px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.np-popup-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0B2A55;
+  line-height: 1.25;
+}
+
+.np-popup-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #64748B;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+.np-popup-pricing {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 6px;
+}
+
+.np-popup-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0B2A55;
+}
+
+.np-popup-old-price {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #94A3B8;
+  text-decoration: line-through;
+}
+
+/* Primary CTA Button */
+.np-popup-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 13px 24px;
+  background: #1190D0;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(17, 144, 208, 0.28);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.np-popup-cta:hover {
+  background: #0D78B0;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(17, 144, 208, 0.36);
+}
+
+.np-popup-cta:focus-visible {
+  outline: 2px solid #0B2A55;
+  outline-offset: 2px;
+}
+
+/* Small "Maybe later" Link */
+.np-popup-later {
+  margin-top: 4px;
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.np-popup-later:hover {
+  color: #0B2A55;
+}
+
+.np-popup-later:focus-visible {
+  outline: 2px solid #1190D0;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 560px) {
+  .np-popup-card {
+    width: 90%;
+  }
+  .np-popup-body {
+    padding: 20px 20px 22px;
+  }
+  .np-popup-title {
+    font-size: 1.25rem;
+  }
+  .np-popup-price {
+    font-size: 1.3rem;
+  }
+}
+
+/* Respect prefers-reduced-motion: show instantly with no animation */
+@media (prefers-reduced-motion: reduce) {
+  .np-popup-backdrop,
+  .np-popup-card,
+  .np-popup-close,
+  .np-popup-cta,
+  .np-popup-later {
+    transition: none !important;
+  }
+  .np-popup-card {
+    transform: none !important;
+  }
+}

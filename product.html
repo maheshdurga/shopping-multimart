@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — MultiMart Studio</title>
+  <meta name="description" content="View comprehensive specifications, materials, and artisan details. Free express carbon-neutral shipping on all studio orders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
+  <!-- SITE HEADER (Matching Reference Image) -->
+  <header class="site-header">
+    <!-- Top Utility Bar -->
+    <div class="header-top-utility-bar">
+      <div class="container utility-bar-inner">
+        <div class="utility-left-note">
+          <span>✨ Free carbon-neutral express delivery on orders above $50</span>
+        </div>
+        <div class="utility-right-items">
+          <!-- Language Selector -->
+          <div class="lang-selector-dropdown" id="lang-selector">
+            <button class="lang-trigger-btn" type="button" aria-expanded="false" aria-label="Select Language">
+              <span>ENG</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="lang-menu" id="lang-menu">
+              <button type="button" class="lang-item active" data-lang="ENG">English (ENG)</button>
+              <button type="button" class="lang-item" data-lang="ESP">Español (ESP)</button>
+              <button type="button" class="lang-item" data-lang="FRA">Français (FRA)</button>
+              <button type="button" class="lang-item" data-lang="DEU">Deutsch (DEU)</button>
+              <button type="button" class="lang-item" data-lang="ARA">العربية (ARA)</button>
+            </div>
+          </div>
+
+          <span class="utility-divider">|</span>
+
+          <!-- Notification Bell -->
+          <button class="utility-icon-btn bell-btn" id="header-bell-btn" type="button" aria-label="Notifications" title="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FEB61D" stroke="#FEB61D" stroke-width="1.5">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="utility-dot"></span>
+          </button>
+
+          <!-- User Profile -->
+          <button class="utility-icon-btn user-btn" id="header-user-btn" type="button" aria-label="My Account" title="My Account">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#78AC4D" stroke="#78AC4D" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+
+          <!-- Settings Cog -->
+          <button class="utility-icon-btn gear-btn" id="header-gear-btn" type="button" aria-label="Settings" title="Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#F86B0F" stroke="#F86B0F" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header Row -->
+    <div class="container header-main-row">
+      <!-- Left: Brand Logo -->
+      <a href="index.html" class="brand-logo-wrap" aria-label="MultiMart Home">
+        <img src="assets/images/logo.png" alt="MultiMart Everything In One Place" class="brand-logo-img">
+      </a>
+
+      <!-- Center Stack: Nav Links on top, Search Bar on bottom -->
+      <div class="header-center-stack">
+        <!-- Navigation Links -->
+        <nav class="header-nav-links" aria-label="Main Navigation">
+          <a href="index.html" class="header-nav-item">Home</a>
+          <a href="shop.html" class="header-nav-item active">Shop</a>
+          <a href="shop.html?filter=new" class="header-nav-item">New Arrivals</a>
+          <a href="shop.html?filter=bestseller" class="header-nav-item">Best Sellers</a>
+          <a href="offers.html" class="header-nav-item">Offers</a>
+          <a href="index.html#newsletter-section" class="header-nav-item">Contact</a>
+        </nav>
+
+        <!-- Search Bar Form matching Reference Image -->
+        <form class="header-search-form" id="header-search-form" onsubmit="event.preventDefault(); window.executeHeaderSearch();">
+          <div class="header-search-input-box">
+            <svg class="header-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="header-search-input" class="header-search-input" placeholder="Search..." autocomplete="off" spellcheck="false">
+            <button type="button" id="header-search-clear" class="header-search-clear" style="display:none;" aria-label="Clear Search">&times;</button>
+
+            <!-- Real-time Live Dropdown Results -->
+            <div id="header-search-dropdown" class="header-search-dropdown" style="display:none;"></div>
+          </div>
+          <button type="submit" id="header-search-submit" class="header-search-btn">Search</button>
+        </form>
+      </div>
+
+      <!-- Right: Action Cards matching Reference Image -->
+      <div class="header-action-cards">
+        <!-- Wallet Card Button (Green) -->
+        <button class="header-card-btn wallet-card-btn" id="header-wallet-btn" type="button" aria-label="Wallet & Rewards" title="My MultiMart Wallet">
+          <svg class="wallet-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#78AC4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path>
+            <path d="M16 3H6a2 2 0 0 0-2 2v2"></path>
+            <circle cx="17.5" cy="14" r="1.5" fill="#78AC4D"></circle>
+          </svg>
+        </button>
+
+        <!-- Liked / Wishlist Card Button (Rose/Red) with Dynamic Badge -->
+        <a href="wishlist.html" class="header-card-btn wishlist-card-btn header-wishlist-btn" id="header-wishlist-btn" aria-label="Liked Products Wishlist" title="My Liked Products">
+          <svg class="wishlist-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="header-card-badge wishlist-card-badge wishlist-badge">0</span>
+        </a>
+
+        <!-- Cart Card Button (Orange) with Dynamic Badge -->
+        <button class="header-card-btn cart-card-btn header-cart-btn cart-drawer-trigger" id="header-cart-btn" type="button" aria-label="Shopping Cart" title="View Cart">
+          <svg class="cart-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F86B0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1.2" fill="#F86B0F"></circle>
+            <circle cx="20" cy="21" r="1.2" fill="#F86B0F"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="header-card-badge cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="action-icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div style="background: var(--c-soft-green); border-bottom: 1px solid var(--c-border); padding: 16px 0;">
+    <div class="container">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--c-muted);">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="shop.html">Shop</a>
+        <span>/</span>
+        <span id="breadcrumb-category">Category</span>
+        <span>/</span>
+        <span id="breadcrumb-title" style="color: var(--c-dark); font-weight: 600;">Product</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDP MAIN CONTENT -->
+  <main class="container product-detail-section">
+    <div class="product-detail-grid">
+      <!-- Gallery Column -->
+      <div class="pdp-gallery-wrap">
+        <div class="pdp-thumbs-col" id="pdp-thumbnails">
+          <!-- Thumbnails injected here -->
+        </div>
+        <div class="pdp-main-view" id="pdp-main-view">
+          <img id="pdp-main-img" class="gallery-main-img" src="" alt="Product Main Image">
+          <span class="product-badge" id="pdp-badge" style="display: none;"></span>
+        </div>
+      </div>
+
+      <!-- Details Column -->
+      <div class="pdp-info-col">
+        <span id="pdp-category" style="font-size: 0.82rem; font-weight: 750; text-transform: uppercase; color: var(--c-muted); letter-spacing: 0.06em;">CATEGORY</span>
+        <h1 id="pdp-name">Product Name</h1>
+
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <div class="rating-stars" id="pdp-stars">★★★★★</div>
+          <span style="font-size: 0.9rem; font-weight: 700; color: var(--c-dark);" id="pdp-rating-num">4.9</span>
+          <span style="font-size: 0.85rem; color: var(--c-muted);" id="pdp-reviews-count">(184 reviews)</span>
+        </div>
+
+        <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px;">
+          <span class="price-current" style="font-size: 2rem;" id="pdp-price">$0</span>
+          <span class="price-original" style="font-size: 1.2rem;" id="pdp-orig-price"></span>
+          <span class="product-badge badge-bestseller" id="pdp-discount-pill" style="position: static; font-size: 0.8rem; padding: 4px 10px;">Save 20%</span>
+        </div>
+
+        <div class="pdp-stock-pill" id="pdp-stock">
+          <span class="pulse-dot"></span>
+          <span>In Stock &amp; Ready to Ship</span>
+        </div>
+
+        <p style="font-size: 1.05rem; color: var(--c-muted); line-height: 1.7; margin-bottom: 24px;" id="pdp-desc">
+          Product description goes here.
+        </p>
+
+        <!-- Color Variant Selector -->
+        <div class="pdp-variant-group">
+          <h4>Material &amp; Colorway</h4>
+          <div class="color-options-row" id="pdp-colors">
+            <!-- Colors injected -->
+          </div>
+        </div>
+
+        <!-- Quantity & Add to Cart -->
+        <div style="display: flex; align-items: center; gap: 16px; margin: 28px 0; flex-wrap: wrap;">
+          <div class="qv-qty-selector" style="padding: 10px 18px;">
+            <button class="qty-btn" id="pdp-qty-minus">&minus;</button>
+            <span id="pdp-qty-val" style="font-size: 1rem; font-weight: 700; min-width: 20px; text-align: center;">1</span>
+            <button class="qty-btn" id="pdp-qty-plus">&plus;</button>
+          </div>
+
+          <button class="btn-rocket btn-add-cart" id="pdp-add-cart-btn" style="flex: 1; min-width: 220px;" data-product-id="">
+            <span>Add to Bag</span>
+            <svg class="btn-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <button class="qv-wishlist-toggle" id="pdp-wishlist-btn" data-wishlist-id="" aria-label="Save to Wishlist">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Guarantee badges -->
+        <div style="display: flex; gap: 24px; padding-top: 18px; border-top: 1px dashed var(--c-border); font-size: 0.84rem; color: var(--c-muted);">
+          <span>📦 Free Express Delivery</span>
+          <span>🔄 30-Day Effortless Returns</span>
+          <span>🛡️ 2-Year Studio Warranty</span>
+        </div>
+
+        <!-- Accordion Specifications Tabs -->
+        <div class="pdp-specs-accordion">
+          <div class="accordion-item active">
+            <button class="accordion-trigger">
+              <span>Technical Specifications</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-content">
+              <table class="specs-table" id="pdp-specs-table">
+                <!-- Injected -->
+              </table>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              <span>Materials &amp; Sustainability</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-content">
+              <p>Crafted exclusively from circular, conflict-free raw materials. Anodized aluminum components are 100% infinitely recyclable. Packaged in certified FSC zero-plastic origami unboxing cartons.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              <span>Shipping &amp; Free Returns</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-content">
+              <p>Complimentary carbon-neutral express courier delivery on all orders over $100. Dispatched within 24 hours from our local regional fulfilment hubs. If you are not thoroughly enamored with your artifact, simply generate a prepaid return shipping slip within 30 days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div style="margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--c-border);">
+      <div class="section-head-row">
+        <div class="title-group">
+          <h2>Complementary Artifacts</h2>
+          <p>Curated companions that elevate your physical workspace and home</p>
+        </div>
+      </div>
+      <div class="products-grid" id="pdp-related-grid"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <!-- SITE FOOTER (From Reference Image - Deala Theme) -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      
+      <!-- Top Row: Brand Info & Live Stats -->
+      <div class="footer-top-row">
+        <!-- Brand Info -->
+        <div class="footer-brand-info">
+          <a href="index.html" class="footer-brand-logo-link" aria-label="MultiMart Home">
+            <img src="assets/images/logo.png" alt="MultiMart Everything In One Place" class="footer-brand-logo-img">
+          </a>
+          <p class="footer-brand-tagline">
+            We offer top deals, coupons, and cashback to help you save more
+          </p>
+        </div>
+
+        <!-- Right: 3 Stats Counters with Vertical Dividers & Count-Up Animation -->
+        <div class="footer-stats-wrap">
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="12450" data-suffix="+">12,450+</div>
+            <div class="stat-label">Total Coupons</div>
+          </div>
+          <div class="footer-stat-divider"></div>
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="8320" data-suffix="+">8,320+</div>
+            <div class="stat-label">Cashback Users</div>
+          </div>
+          <div class="footer-stat-divider"></div>
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="98000" data-suffix="+">98,000+</div>
+            <div class="stat-label">Deals Claimed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Divider Line -->
+      <div class="footer-divider-line"></div>
+
+      <!-- Middle 4 Columns Grid -->
+      <div class="footer-columns-grid">
+        
+        <!-- Column 1: Contact -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <a href="tel:3165550116" class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <span>(316) 555-0116</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:infodeala@demo.com" class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <span>infodeala@demo.com</span>
+              </a>
+            </li>
+            <li>
+              <div class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <span>123 Main Street, City, Country</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">About</a></li>
+            <li><a href="offers.html">Browse Coupon</a></li>
+            <li><a href="shop.html">Stores</a></li>
+            <li><a href="offers.html">Insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Categories -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Categories</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=fashion">Fashion</a></li>
+            <li><a href="shop.html?category=entertainment">Entertainment</a></li>
+            <li><a href="shop.html?category=electronics">Electronics</a></li>
+            <li><a href="shop.html?category=food">Dining</a></li>
+            <li><a href="shop.html?category=beauty">Beauty</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="footer-col footer-newsletter-col">
+          <h4 class="footer-col-title">Newsletter</h4>
+          <p class="footer-newsletter-desc">Subscribe our newsletter to get our latest update &amp; news</p>
+          <form class="footer-newsletter-capsule" onsubmit="event.preventDefault(); if(typeof showToast==='function') showToast('Thank you for subscribing!', 'success');">
+            <input type="email" placeholder="Email Address" required aria-label="Email Address">
+            <button type="submit" class="footer-newsletter-send-btn" aria-label="Subscribe">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar: Copyright & Payment Strip -->
+      <div class="footer-bottom-bar">
+        <div class="footer-copyright">
+          Copyright &copy; 2025 Deala. All rights reserved.
+        </div>
+        <div class="footer-payments-wrap">
+          <img src="assets/images/footer-payment-methods@2x.png" alt="Accepted Payment Methods: Discover, Visa, Mastercard, Diners, Amex, Stripe, Maestro, PayPal, Google Pay" class="footer-payment-img" width="242" height="19">
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- SHARED MODALS -->
+  <!-- Spin Wheel Trigger & Drawer -->
+  <aside class="spin-wheel-floating-trigger" id="spin-wheel-trigger" title="Try your luck & win instant discount!">
+    <svg class="trigger-wheel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+    <span class="trigger-text">🎁 SPIN &amp; WIN</span>
+  </aside>
+  <div class="spin-wheel-backdrop" id="wheel-backdrop"></div>
+  <div class="spin-wheel-drawer" id="spin-wheel-drawer">
+    <div class="wheel-drawer-header">
+      <h3>Lucky Discount Wheel</h3>
+      <button class="wheel-drawer-close" id="spin-wheel-close">&times;</button>
+    </div>
+    <div class="wheel-stage-wrap">
+      <div class="wheel-pointer"></div>
+      <canvas id="wheel-canvas" width="320" height="320"></canvas>
+    </div>
+    <div class="wheel-action-box">
+      <button class="btn-rocket wheel-spin-btn" id="wheel-spin-action">
+        <span>Spin To Win!</span>
+        <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wheel-win-modal" id="wheel-win-modal">
+    <canvas class="wheel-confetti-canvas" id="wheel-confetti-canvas"></canvas>
+    <div class="wheel-win-card">
+      <div class="win-icon-burst">🎉</div>
+      <h2>Congratulations!</h2>
+      <p id="win-coupon-desc" style="color: var(--c-muted); font-size: 1.05rem;">You unlocked a discount coupon!</p>
+      <div class="win-coupon-display"><span class="win-coupon-code" id="win-coupon-code">PRODEX20</span></div>
+      <button class="btn-rocket win-copy-btn" id="win-coupon-copy-btn"><span>Copy Coupon &amp; Apply</span></button>
+      <div style="margin-top: 14px;"><button class="btn-secondary" id="win-modal-close" style="width: 100%;">Continue Shopping</button></div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-modal-container">
+      <div class="search-header-bar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="search-main-input" class="search-main-input" placeholder="Search handcrafted artifacts, acoustics..." autocomplete="off">
+        <button class="search-clear-btn" id="search-input-clear">&times;</button>
+        <button class="search-close-btn" id="search-overlay-close">ESC</button>
+      </div>
+      <div class="search-modal-body">
+        <div id="search-pre-query-area">
+          <div id="search-recent-box"></div>
+          <div id="search-suggestions-box"></div>
+        </div>
+        <div id="search-live-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Your Bag</h3>
+      <button class="cart-drawer-close" id="cart-drawer-close">&times;</button>
+    </div>
+    <div class="cart-drawer-body">
+      <div id="cart-drawer-empty" class="cart-drawer-empty">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path></svg>
+        <h4>Your shopping bag is empty</h4>
+      </div>
+      <div id="cart-drawer-items"></div>
+    </div>
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="drawer-coupon-box">
+        <input type="text" id="drawer-coupon-input" placeholder="Promo code...">
+        <button id="drawer-coupon-btn">Apply</button>
+      </div>
+      <div class="drawer-totals-box">
+        <div class="drawer-totals-row"><span>Subtotal</span><span id="drawer-subtotal">$0</span></div>
+        <div class="drawer-totals-row highlight"><span>Total</span><span id="drawer-total">$0</span></div>
+      </div>
+      <a href="cart.html" class="btn-rocket cart-drawer-checkout-btn"><span>Proceed to Checkout</span></a>
+    </div>
+  </aside>
+
+  <!-- Wallet & Rewards Modal -->
+  <div class="wallet-modal" id="wallet-modal">
+    <div class="wallet-modal-backdrop" id="wallet-modal-backdrop"></div>
+    <div class="wallet-modal-card">
+      <div class="wallet-modal-header">
+        <div class="wallet-title-wrap">
+          <span class="wallet-badge-bubble">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#78AC4D">
+              <rect x="2" y="4" width="20" height="16" rx="4" fill="#78AC4D"></rect>
+              <path d="M17 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z" fill="#FFFFFF"></path>
+              <path d="M2 9h20" stroke="#FFFFFF" stroke-width="1.5"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>MultiMart Wallet</h3>
+            <p>Store Credits &amp; Exclusive Vouchers</p>
+          </div>
+        </div>
+        <button type="button" class="wallet-close-btn" id="wallet-close-btn">&times;</button>
+      </div>
+      <div class="wallet-balance-box">
+        <span class="wallet-bal-label">Active Store Credit</span>
+        <div class="wallet-bal-amount">$50.00</div>
+        <div class="wallet-coins-pill">✨ 500 MultiMart Coins Ready to Redeem</div>
+      </div>
+      <div class="wallet-coupons-sec">
+        <h4>Available Discount Vouchers</h4>
+        <div class="wallet-coupons-grid">
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">MINT10</span>
+              <span class="voucher-desc">10% OFF Storewide</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="MINT10">Apply</button>
+          </div>
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">FREESHIP</span>
+              <span class="voucher-desc">Free Express Carbon-Neutral Shipping</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="FREESHIP">Apply</button>
+          </div>
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">PRODEX25</span>
+              <span class="voucher-desc">$25 OFF Orders above $150</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="PRODEX25">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+  <div class="mobile-menu-drawer" id="mobile-menu-drawer">
+    <div class="mobile-drawer-header">
+      <img src="assets/images/logo.png" alt="MultiMart" style="height: 28px;">
+      <button class="wheel-drawer-close" id="mobile-menu-close">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="shop.html" class="mobile-nav-link">Shop All</a>
+      <a href="offers.html" class="mobile-nav-link">Offers &amp; Deals</a>
+      <a href="wishlist.html" class="mobile-nav-link">Saved Wishlist</a>
+      <a href="cart.html" class="mobile-nav-link">Shopping Bag</a>
+    </nav>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- PDP Dynamic Controller -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = urlParams.get("id") || "p1";
+      const product = typeof PRODUCTS !== "undefined" ? (PRODUCTS.find(p => p.id === prodId) || PRODUCTS[0]) : null;
+
+      if (!product) return;
+
+      // Update Title & Meta
+      document.title = `${product.name} — MultiMart Studio`;
+      document.getElementById("breadcrumb-category").textContent = product.category;
+      document.getElementById("breadcrumb-title").textContent = product.name;
+
+      // Gallery
+      const mainImg = document.getElementById("pdp-main-img");
+      const thumbsCol = document.getElementById("pdp-thumbnails");
+      mainImg.src = product.images[0];
+      mainImg.alt = product.name;
+
+      thumbsCol.innerHTML = product.images.map((img, i) => `
+        <div class="pdp-thumb ${i === 0 ? 'active' : ''}" onclick="switchPdpImage('${img}', this)">
+          <img src="${img}" alt="${product.name} angle ${i+1}">
+        </div>
+      `).join("");
+
+      window.switchPdpImage = (src, thumbEl) => {
+        mainImg.src = src;
+        document.querySelectorAll(".pdp-thumb").forEach(t => t.classList.remove("active"));
+        thumbEl.classList.add("active");
+      };
+
+      // Badge
+      const badge = document.getElementById("pdp-badge");
+      if (product.badge) {
+        badge.style.display = "block";
+        badge.textContent = product.badge;
+        badge.className = `product-badge badge-${product.badgeType || 'bestseller'}`;
+      }
+
+      // Metadata
+      document.getElementById("pdp-category").textContent = product.category;
+      document.getElementById("pdp-name").textContent = product.name;
+      document.getElementById("pdp-rating-num").textContent = product.rating;
+      document.getElementById("pdp-reviews-count").textContent = `(${product.reviewsCount} verified reviews)`;
+      document.getElementById("pdp-price").textContent = `$${product.price}`;
+
+      const origPrice = document.getElementById("pdp-orig-price");
+      const discountPill = document.getElementById("pdp-discount-pill");
+      if (product.originalPrice) {
+        origPrice.textContent = `$${product.originalPrice}`;
+        discountPill.textContent = `Save ${product.discount}%`;
+      } else {
+        origPrice.style.display = "none";
+        discountPill.style.display = "none";
+      }
+
+      document.getElementById("pdp-desc").textContent = product.description;
+
+      // Color Variants
+      const colorsContainer = document.getElementById("pdp-colors");
+      if (product.colors && product.colors.length > 0) {
+        colorsContainer.innerHTML = product.colors.map((c, i) => `
+          <button class="color-option-btn ${i === 0 ? 'active' : ''}" style="background-color: ${c};" onclick="selectPdpColor('${c}', this)"></button>
+        `).join("");
+      }
+
+      let selectedColor = product.colors ? product.colors[0] : null;
+      window.selectPdpColor = (color, btn) => {
+        selectedColor = color;
+        document.querySelectorAll(".color-option-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      };
+
+      // Add to cart button
+      const addCartBtn = document.getElementById("pdp-add-cart-btn");
+      addCartBtn.setAttribute("data-product-id", product.id);
+
+      // Wishlist toggle
+      const wishlistBtn = document.getElementById("pdp-wishlist-btn");
+      wishlistBtn.setAttribute("data-wishlist-id", product.id);
+      if (typeof Wishlist !== "undefined" && Wishlist.has(product.id)) {
+        wishlistBtn.classList.add("active");
+      }
+
+      // Quantity
+      let qty = 1;
+      const qtyVal = document.getElementById("pdp-qty-val");
+      document.getElementById("pdp-qty-minus").addEventListener("click", () => {
+        if (qty > 1) { qty--; qtyVal.textContent = qty; }
+      });
+      document.getElementById("pdp-qty-plus").addEventListener("click", () => {
+        if (qty < 10) { qty++; qtyVal.textContent = qty; }
+      });
+
+      // Specifications Table
+      const specsTable = document.getElementById("pdp-specs-table");
+      if (product.specs) {
+        specsTable.innerHTML = Object.entries(product.specs).map(([key, val]) => `
+          <tr>
+            <td>${key}</td>
+            <td style="color: var(--c-dark); font-weight: 550;">${val}</td>
+          </tr>
+        `).join("");
+      }
+
+      // Accordion toggle
+      document.querySelectorAll(".accordion-trigger").forEach(trigger => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".accordion-item");
+          item.classList.toggle("active");
+        });
+      });
+
+      // Related Products
+      const relatedGrid = document.getElementById("pdp-related-grid");
+      if (relatedGrid) {
+        const related = getRelatedProducts(product.id, 4);
+        relatedGrid.innerHTML = related.map(p => createProductCardHTML(p)).join("");
+      }
+
+      if (typeof MotionEngine !== "undefined") MotionEngine.initCardTilt();
+    });
+  </script>
+</body>
+</html>

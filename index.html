@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRODEX — Premium Curated Lifestyle & Design Studio</title>
+  <meta name="description" content="Experience thoughtfully designed acoustics, architectural lighting, handcrafted ceramics, and ergonomic essentials. Pure materials, timeless aesthetic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/logo.png.png">
+  <link rel="preload" as="image" href="assets/new-product.jpg">
+  <link rel="preload" as="video" href="assets/logo-intro.mp4.mp4" type="video/mp4">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/popup.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <script>
+    (function () {
+      var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var played = false;
+      try { played = sessionStorage.getItem("prodex_intro_played") === "1"; } catch (e) {}
+      if (!rm && !played) {
+        document.documentElement.classList.add("intro-active");
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Website Intro Overlay -->
+  <div id="intro-overlay" class="intro-overlay" aria-label="Intro animation">
+    <div class="intro-backdrop"></div>
+    <div class="intro-stage">
+      <video id="intro-video" class="intro-video" muted playsinline autoplay preload="auto">
+        <source src="assets/logo-intro.mp4.mp4" type="video/mp4">
+        <source src="assets/logo-intro.mp4" type="video/mp4">
+      </video>
+      <img id="intro-logo-img" class="intro-logo-img" src="assets/logo.png.png" onerror="this.onerror=null;this.src='assets/images/logo.png';" alt="MultiMart Logo">
+    </div>
+    <button id="intro-skip-btn" class="intro-skip-btn" type="button" aria-label="Skip intro animation">Skip</button>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
+  <!-- SITE HEADER (Matching Reference Image) -->
+  <header class="site-header">
+    <!-- Top Utility Bar -->
+    <div class="header-top-utility-bar">
+      <div class="container utility-bar-inner">
+        <div class="utility-left-note">
+          <span>✨ Free carbon-neutral express delivery on orders above $50</span>
+        </div>
+        <div class="utility-right-items">
+          <!-- Language Selector -->
+          <div class="lang-selector-dropdown" id="lang-selector">
+            <button class="lang-trigger-btn" type="button" aria-expanded="false" aria-label="Select Language">
+              <span>ENG</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="lang-menu" id="lang-menu">
+              <button type="button" class="lang-item active" data-lang="ENG">English (ENG)</button>
+              <button type="button" class="lang-item" data-lang="ESP">Español (ESP)</button>
+              <button type="button" class="lang-item" data-lang="FRA">Français (FRA)</button>
+              <button type="button" class="lang-item" data-lang="DEU">Deutsch (DEU)</button>
+              <button type="button" class="lang-item" data-lang="ARA">العربية (ARA)</button>
+            </div>
+          </div>
+
+          <span class="utility-divider">|</span>
+
+          <!-- Notification Bell -->
+          <button class="utility-icon-btn bell-btn" id="header-bell-btn" type="button" aria-label="Notifications" title="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FEB61D" stroke="#FEB61D" stroke-width="1.5">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="utility-dot"></span>
+          </button>
+
+          <!-- User Profile -->
+          <button class="utility-icon-btn user-btn" id="header-user-btn" type="button" aria-label="My Account" title="My Account">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#78AC4D" stroke="#78AC4D" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+
+          <!-- Settings Cog -->
+          <button class="utility-icon-btn gear-btn" id="header-gear-btn" type="button" aria-label="Settings" title="Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#F86B0F" stroke="#F86B0F" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header Row -->
+    <div class="container header-main-row">
+      <!-- Left: Brand Logo -->
+      <a href="index.html" class="brand-logo-wrap" aria-label="MultiMart Home">
+        <img src="assets/images/logo.png" alt="MultiMart Everything In One Place" class="brand-logo-img">
+      </a>
+
+      <!-- Center Stack: Nav Links on top, Search Bar on bottom -->
+      <div class="header-center-stack">
+        <!-- Navigation Links -->
+        <nav class="header-nav-links" aria-label="Main Navigation">
+          <a href="index.html" class="header-nav-item active">Home</a>
+          <a href="shop.html" class="header-nav-item">Shop</a>
+          <a href="shop.html?filter=new" class="header-nav-item">New Arrivals</a>
+          <a href="shop.html?filter=bestseller" class="header-nav-item">Best Sellers</a>
+          <a href="offers.html" class="header-nav-item">Offers</a>
+          <a href="#newsletter-section" class="header-nav-item">Contact</a>
+        </nav>
+
+        <!-- Search Bar Form matching Reference Image -->
+        <form class="header-search-form" id="header-search-form" onsubmit="event.preventDefault(); window.executeHeaderSearch();">
+          <div class="header-search-input-box">
+            <svg class="header-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="header-search-input" class="header-search-input" placeholder="Search..." autocomplete="off" spellcheck="false">
+            <button type="button" id="header-search-clear" class="header-search-clear" style="display:none;" aria-label="Clear Search">&times;</button>
+
+            <!-- Real-time Live Dropdown Results -->
+            <div id="header-search-dropdown" class="header-search-dropdown" style="display:none;"></div>
+          </div>
+          <button type="submit" id="header-search-submit" class="header-search-btn">Search</button>
+        </form>
+      </div>
+
+      <!-- Right: Action Cards matching Reference Image -->
+      <div class="header-action-cards">
+        <!-- Wallet Card Button (Green) -->
+        <button class="header-card-btn wallet-card-btn" id="header-wallet-btn" type="button" aria-label="Wallet & Rewards" title="My MultiMart Wallet">
+          <svg class="wallet-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#78AC4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path>
+            <path d="M16 3H6a2 2 0 0 0-2 2v2"></path>
+            <circle cx="17.5" cy="14" r="1.5" fill="#78AC4D"></circle>
+          </svg>
+        </button>
+
+        <!-- Liked / Wishlist Card Button (Rose/Red) with Dynamic Badge -->
+        <a href="wishlist.html" class="header-card-btn wishlist-card-btn header-wishlist-btn" id="header-wishlist-btn" aria-label="Liked Products Wishlist" title="My Liked Products">
+          <svg class="wishlist-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="header-card-badge wishlist-card-badge wishlist-badge">0</span>
+        </a>
+
+        <!-- Cart Card Button (Orange) with Dynamic Badge -->
+        <button class="header-card-btn cart-card-btn header-cart-btn cart-drawer-trigger" id="header-cart-btn" type="button" aria-label="Shopping Cart" title="View Cart">
+          <svg class="cart-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F86B0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1.2" fill="#F86B0F"></circle>
+            <circle cx="20" cy="21" r="1.2" fill="#F86B0F"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="header-card-badge cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="action-icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- TWO-COLUMN HERO SECTION (70% Left Horizontal Slider + 30% Right Vertical Slider) -->
+    <section class="two-column-hero-section" id="hero-showcase">
+      <div class="container hero-two-col-container">
+        
+        <!-- LEFT MAIN BANNER (~70% width, Horizontal Slider right-to-left) -->
+        <div class="hero-left-banner-card" id="hero-left-slider" role="region" aria-roledescription="carousel" aria-label="Featured Arrivals Carousel">
+          <div class="hero-left-slider-track" id="hero-left-track">
+            
+            <!-- Slide 1: Apple TV 3 (From User Reference Image) -->
+            <div class="hero-left-slide active" data-slide-index="0" role="group" aria-roledescription="slide" aria-label="1 of 3: Apple TV 3">
+              <div class="hero-left-slide-inner">
+                <!-- Text Content Column -->
+                <div class="hero-slide-text-col">
+                  <span class="hero-arrival-badge">NEW ARRIVAL</span>
+                  <h1 class="hero-product-title">Apple TV 3</h1>
+                  <p class="hero-feature-line">Definitive | Magnetism | Smartest</p>
+                  <div class="hero-price-row">
+                    <span class="hero-price-prefix">Starting from</span>
+                    <span class="hero-price-val">$499</span>
+                  </div>
+                </div>
+                <!-- Product Image Column -->
+                <div class="hero-slide-img-col">
+                  <div class="hero-img-floating-wrap">
+                    <img src="assets/images/banner-images/apple-tv-product.png" alt="Apple TV 3" class="hero-slide-product-img" width="350" height="326">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Acoustic Horizon Pro ANC Headphones (From banner-images folder) -->
+            <div class="hero-left-slide" data-slide-index="1" role="group" aria-roledescription="slide" aria-label="2 of 3: Acoustic Horizon Pro">
+              <div class="hero-left-slide-inner">
+                <div class="hero-slide-text-col">
+                  <span class="hero-arrival-badge">NEW ARRIVAL</span>
+                  <h2 class="hero-product-title">Acoustic Horizon</h2>
+                  <p class="hero-feature-line">Hybrid ANC | 40mm Bio-Cellulose | 38h Battery</p>
+                  <div class="hero-price-row">
+                    <span class="hero-price-prefix">Starting from</span>
+                    <span class="hero-price-val">$189</span>
+                  </div>
+                </div>
+                <div class="hero-slide-img-col">
+                  <div class="hero-img-floating-wrap">
+                    <img src="assets/images/banner-images/headset-bnr-image.png" alt="Acoustic Horizon ANC Headphones" class="hero-slide-product-img" width="380" height="320" loading="lazy">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Urban Commuter Aero Bicycle (From banner-images folder) -->
+            <div class="hero-left-slide" data-slide-index="2" role="group" aria-roledescription="slide" aria-label="3 of 3: Urban Commuter Aero">
+              <div class="hero-left-slide-inner">
+                <div class="hero-slide-text-col">
+                  <span class="hero-arrival-badge">NEW ARRIVAL</span>
+                  <h2 class="hero-product-title">Urban Aero Cycle</h2>
+                  <p class="hero-feature-line">Hydroformed Frame | Gates Carbon Belt | Disc</p>
+                  <div class="hero-price-row">
+                    <span class="hero-price-prefix">Starting from</span>
+                    <span class="hero-price-val">$649</span>
+                  </div>
+                </div>
+                <div class="hero-slide-img-col">
+                  <div class="hero-img-floating-wrap">
+                    <img src="assets/images/banner-images/bycycle-banner-image.png" alt="Urban Commuter Aero Bicycle" class="hero-slide-product-img" width="400" height="300" loading="lazy">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Left 3 Dot Indicators -->
+          <div class="hero-left-dots" id="hero-left-dots" role="tablist" aria-label="Slider Pagination">
+            <button class="hero-dot active" data-slide="0" role="tab" aria-selected="true" aria-label="Go to Slide 1"></button>
+            <button class="hero-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Go to Slide 2"></button>
+            <button class="hero-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Go to Slide 3"></button>
+          </div>
+        </div>
+
+        <!-- RIGHT TALL BANNER (~30% width, Vertical Slider top-to-bottom) -->
+        <div class="hero-right-banner-card" id="hero-right-slider" role="region" aria-roledescription="carousel" aria-label="Spotlight Vertical Slider">
+          <div class="hero-right-slider-track" id="hero-right-track">
+            
+            <!-- Slide 1: Ceiling Lighting (From User Reference Image) -->
+            <div class="hero-right-slide active" data-slide-index="0" role="group" aria-roledescription="slide" aria-label="1 of 3: Ceiling Lighting">
+              <div class="hero-right-slide-inner">
+                <div class="hero-right-visual-wrap">
+                  <img src="assets/images/banner-images/ceiling-light-product.png" alt="Ceiling Lighting" class="hero-right-product-img" width="220" height="230">
+                </div>
+                <div class="hero-right-text-wrap">
+                  <span class="hero-right-badge">Free Shipping</span>
+                  <h3 class="hero-right-title">Ceiling Lighting</h3>
+                  <p class="hero-right-feature">Acrylics | HD Light | Platinum</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Lounge Sanctuary Sofa (From banner-images folder) -->
+            <div class="hero-right-slide" data-slide-index="1" role="group" aria-roledescription="slide" aria-label="2 of 3: Lounge Sanctuary">
+              <div class="hero-right-slide-inner">
+                <div class="hero-right-visual-wrap">
+                  <img src="assets/images/banner-images/shopa-banner-image.png" alt="Lounge Sanctuary Sofa" class="hero-right-product-img" width="220" height="200" loading="lazy">
+                </div>
+                <div class="hero-right-text-wrap">
+                  <span class="hero-right-badge">Handcrafted</span>
+                  <h3 class="hero-right-title">Lounge Sanctuary</h3>
+                  <p class="hero-right-feature">Solid Oak | Boucle | Ergonomic</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Modular Commuter Pack (From banner-images folder) -->
+            <div class="hero-right-slide" data-slide-index="2" role="group" aria-roledescription="slide" aria-label="3 of 3: Modular Commuter">
+              <div class="hero-right-slide-inner">
+                <div class="hero-right-visual-wrap">
+                  <img src="assets/images/banner-images/collage-bag-banner-image.png" alt="Modular Commuter Bag" class="hero-right-product-img" width="220" height="210" loading="lazy">
+                </div>
+                <div class="hero-right-text-wrap">
+                  <span class="hero-right-badge">Waterproof</span>
+                  <h3 class="hero-right-title">Modular Commuter</h3>
+                  <p class="hero-right-feature">Ocean Bound Nylon | Fidlock | YKK</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CATEGORY STRIP (Infinite Seamless Right-to-Left Loop) -->
+    <section class="category-strip-section" aria-label="Product Categories Carousel">
+      <div class="container">
+        <div class="category-marquee-container" id="category-marquee">
+          <!-- Marquee Track (Primary + Duplicate for Seamless Continuous Loop) -->
+          <div class="category-marquee-track" id="category-marquee-track">
+            
+            <!-- Set 1: Primary Category Items -->
+            <div class="category-strip-group">
+              <a href="shop.html?category=travel" class="category-strip-item" aria-label="Category: Travel">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/travel.png" alt="Travel" width="110" height="110" class="category-strip-img">
+                </div>
+                <span class="category-strip-name">Travel</span>
+              </a>
+
+              <a href="shop.html?category=sports" class="category-strip-item" aria-label="Category: Sports">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/sports.png" alt="Sports" width="110" height="110" class="category-strip-img">
+                </div>
+                <span class="category-strip-name">Sports</span>
+              </a>
+
+              <a href="shop.html?category=shoe" class="category-strip-item" aria-label="Category: Shoe">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/shoe.png" alt="Shoe" width="110" height="110" class="category-strip-img">
+                </div>
+                <span class="category-strip-name">Shoe</span>
+              </a>
+
+              <a href="shop.html?category=jewelry" class="category-strip-item" aria-label="Category: Jewelry">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/jewelry.png" alt="Jewelry" width="110" height="110" class="category-strip-img">
+                </div>
+                <span class="category-strip-name">Jewelry</span>
+              </a>
+
+              <a href="shop.html?category=health" class="category-strip-item" aria-label="Category: Health">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/health.png" alt="Health" width="110" height="110" class="category-strip-img">
+                </div>
+                <span class="category-strip-name">Health</span>
+              </a>
+
+              <a href="shop.html?category=food" class="category-strip-item" aria-label="Category: Food">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/food.png" alt="Food" width="110" height="110" class="category-strip-img">
+                </div>
+                <span class="category-strip-name">Food</span>
+              </a>
+
+              <a href="shop.html?category=fitness" class="category-strip-item" aria-label="Category: Fitness">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/fitness.png" alt="Fitness" width="110" height="110" class="category-strip-img">
+                </div>
+                <span class="category-strip-name">Fitness</span>
+              </a>
+            </div>
+
+            <!-- Set 2: Duplicate Set for Seamless Continuous Infinite Loop -->
+            <div class="category-strip-group" aria-hidden="true">
+              <a href="shop.html?category=travel" class="category-strip-item" tabindex="-1">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/travel.png" alt="" width="110" height="110" class="category-strip-img" loading="lazy">
+                </div>
+                <span class="category-strip-name">Travel</span>
+              </a>
+
+              <a href="shop.html?category=sports" class="category-strip-item" tabindex="-1">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/sports.png" alt="" width="110" height="110" class="category-strip-img" loading="lazy">
+                </div>
+                <span class="category-strip-name">Sports</span>
+              </a>
+
+              <a href="shop.html?category=shoe" class="category-strip-item" tabindex="-1">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/shoe.png" alt="" width="110" height="110" class="category-strip-img" loading="lazy">
+                </div>
+                <span class="category-strip-name">Shoe</span>
+              </a>
+
+              <a href="shop.html?category=jewelry" class="category-strip-item" tabindex="-1">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/jewelry.png" alt="" width="110" height="110" class="category-strip-img" loading="lazy">
+                </div>
+                <span class="category-strip-name">Jewelry</span>
+              </a>
+
+              <a href="shop.html?category=health" class="category-strip-item" tabindex="-1">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/health.png" alt="" width="110" height="110" class="category-strip-img" loading="lazy">
+                </div>
+                <span class="category-strip-name">Health</span>
+              </a>
+
+              <a href="shop.html?category=food" class="category-strip-item" tabindex="-1">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/food.png" alt="" width="110" height="110" class="category-strip-img" loading="lazy">
+                </div>
+                <span class="category-strip-name">Food</span>
+              </a>
+
+              <a href="shop.html?category=fitness" class="category-strip-item" tabindex="-1">
+                <div class="category-strip-img-box">
+                  <img src="assets/images/categories-strip/fitness.png" alt="" width="110" height="110" class="category-strip-img" loading="lazy">
+                </div>
+                <span class="category-strip-name">Fitness</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP CATEGORIES SECTION (Interactive Category Bar & Dynamic Products Showcase) -->
+    <section class="top-categories-section" id="top-categories-section">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="top-categories-header">
+          <h2 class="top-categories-title">Top Categories</h2>
+        </div>
+
+        <!-- 10 Category Pills / Cards (From Reference Image) -->
+        <div class="top-categories-scroll-wrap">
+          <div class="top-categories-list" role="tablist" aria-label="Top Categories">
+            <!-- 1. Top Deals (Active by default) -->
+            <button class="category-pill-card active" data-category="top_deals" role="tab" aria-selected="true" aria-controls="top-category-products-grid" id="cat-tab-top_deals">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/top_deals.png" alt="Top Deals" class="cat-pill-icon" loading="eager">
+              </div>
+              <span class="cat-pill-label">Top Deals</span>
+            </button>
+
+            <!-- 2. Grocery -->
+            <button class="category-pill-card" data-category="grocery" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-grocery">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/grocery.png" alt="Grocery" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Grocery</span>
+            </button>
+
+            <!-- 3. Fashion -->
+            <button class="category-pill-card" data-category="fashion" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-fashion">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/fashion.png" alt="Fashion" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Fashion</span>
+            </button>
+
+            <!-- 4. Electronics -->
+            <button class="category-pill-card" data-category="electronics" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-electronics">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/electronics.png" alt="Electronics" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Electronics</span>
+            </button>
+
+            <!-- 5. Beauty -->
+            <button class="category-pill-card" data-category="beauty" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-beauty">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/beauty.png" alt="Beauty" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Beauty</span>
+            </button>
+
+            <!-- 6. Home -->
+            <button class="category-pill-card" data-category="home" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-home">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/home.png" alt="Home" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Home</span>
+            </button>
+
+            <!-- 7. Health -->
+            <button class="category-pill-card" data-category="health" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-health">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/health.png" alt="Health" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Health</span>
+            </button>
+
+            <!-- 8. Travel -->
+            <button class="category-pill-card" data-category="travel" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-travel">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/travel.png" alt="Travel" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Travel</span>
+            </button>
+
+            <!-- 9. Food -->
+            <button class="category-pill-card" data-category="food" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-food">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/food.png" alt="Food" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Food</span>
+            </button>
+
+            <!-- 10. Entertainment -->
+            <button class="category-pill-card" data-category="entertainment" role="tab" aria-selected="false" aria-controls="top-category-products-grid" id="cat-tab-entertainment">
+              <div class="cat-pill-icon-box">
+                <img src="assets/images/category-icons/entertainment.png" alt="Entertainment" class="cat-pill-icon" loading="lazy">
+              </div>
+              <span class="cat-pill-label">Entertainment</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Category Products Display Area (Directly Below Categories Bar) -->
+        <div class="category-products-area" id="category-products-area">
+          <div class="category-products-header">
+            <div class="category-active-meta">
+              <span class="category-active-tag">Active Category</span>
+              <h3 id="category-active-title" class="category-active-heading">Top Deals</h3>
+              <span class="category-item-count" id="category-item-count">6 Items Available</span>
+            </div>
+            <a href="shop.html" class="category-view-all-link">
+              <span>View All in Catalog</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+
+          <!-- Responsive Products Grid Populated by Selected Category -->
+          <div class="products-grid top-cat-products-grid" id="top-category-products-grid" role="tabpanel" aria-labelledby="cat-tab-top_deals">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PROMOTIONAL ADVANTAGES BANNER SLIDER (Section 7 - Reference Image 3) -->
+    <section class="advantages-section">
+      <div class="container">
+        <div class="advantages-slider-wrapper">
+          <div class="advantages-slider-track">
+            <!-- Slide 1 -->
+            <div class="advantage-slide active">
+              <div class="slide-content-wrap">
+                <span class="slide-kicker">Guaranteed Delivery</span>
+                <h3>Carbon-Neutral Free Express Shipping</h3>
+                <p>Every PRODEX order above $100 travels via fully certified zero-emission carriers. Packaged in 100% plastic-free recyclable origami paper boxes.</p>
+                <a href="shop.html" class="btn-rocket">
+                  <span>Shop With Free Shipping</span>
+                  <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="slide-visual-wrap">
+                <img src="assets/images/banners/banner_shipping.jpg" alt="Express Delivery">
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="advantage-slide">
+              <div class="slide-content-wrap">
+                <span class="slide-kicker">Artisanal Heritage</span>
+                <h3>Small-Batch Handcrafted Stoneware</h3>
+                <p>Form meets tactile ritual. Each stoneware dripper, cup, and vase is hand-thrown and kiln-fired by skilled masters with non-toxic lead-free glazes.</p>
+                <a href="shop.html?category=ceramics" class="btn-rocket">
+                  <span>Explore Ceramics</span>
+                  <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="slide-visual-wrap">
+                <img src="assets/images/banners/banner_craft.jpg" alt="Artisanal Craft">
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="advantage-slide">
+              <div class="slide-content-wrap">
+                <span class="slide-kicker">Absolute Confidence</span>
+                <h3>30-Day In-Home Trial & Free Returns</h3>
+                <p>We invite you to live with your pieces. If a product does not seamlessly complement your daily sanctuary, enjoy seamless, no-questions-asked returns.</p>
+                <a href="shop.html" class="btn-rocket">
+                  <span>Explore Risk-Free</span>
+                  <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="slide-visual-wrap">
+                <img src="assets/images/banners/banner_security.jpg" alt="Secure Shopping">
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="advantage-slide">
+              <div class="slide-content-wrap">
+                <span class="slide-kicker">PRODEX Circle VIP</span>
+                <h3>Exclusive Member Perks & Flash Access</h3>
+                <p>Unlock priority releases, seasonal archival sales, and early-access events. Spin the discount wheel right now to redeem your personalized coupon!</p>
+                <button class="btn-rocket" onclick="SpinWheel.openWidget()">
+                  <span>Spin The Wheel Now</span>
+                  <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+              <div class="slide-visual-wrap">
+                <img src="assets/images/banners/banner_vip.jpg" alt="VIP Experience">
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <button class="slider-arrow prev" aria-label="Previous Slide">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button class="slider-arrow next" aria-label="Next Slide">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <!-- Pagination Dots -->
+          <div class="slider-dots-row">
+            <span class="slider-dot active"></span>
+            <span class="slider-dot"></span>
+            <span class="slider-dot"></span>
+            <span class="slider-dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- FEATURED PRODUCTS GRID (Section 11) - Trending Essentials 3D Carousel -->
+    <section class="section-padding trending-essentials-section" style="background: var(--c-surface-warm);">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="title-group">
+            <h2 id="showcase-title">Trending Essentials</h2>
+            <p id="showcase-subtitle">Our most coveted signature pieces of the season</p>
+          </div>
+          <a href="shop.html" class="btn-rocket">
+            <span>View Full Catalog</span>
+            <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- 3D Coverflow Carousel Container -->
+        <div class="trending-carousel-wrapper" id="trending-carousel" role="region" aria-roledescription="carousel" aria-label="Trending Essentials 3D Showcase" tabindex="0">
+          
+          <!-- Circular Left Navigation Arrow -->
+          <button class="carousel-arrow carousel-arrow-prev" id="trending-carousel-prev" type="button" aria-label="Previous Product">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          
+          <!-- Circular Right Navigation Arrow -->
+          <button class="carousel-arrow carousel-arrow-next" id="trending-carousel-next" type="button" aria-label="Next Product">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- 3D Stage with Perspective -->
+          <div class="carousel-stage" id="trending-carousel-stage">
+            <!-- Populated dynamically with 7 .carousel-item wrappers -->
+          </div>
+
+          <!-- Dynamic Live Caption Below Center Card -->
+          <div class="carousel-caption" id="trending-carousel-caption" aria-live="polite">
+            <span class="carousel-caption-category" id="trending-caption-category">ACOUSTICS</span>
+            <h3 class="carousel-caption-title" id="trending-caption-title">Acoustic Horizon ANC Headphones</h3>
+          </div>
+
+          <!-- Dot Indicators Row -->
+          <div class="carousel-dots-row" id="trending-carousel-dots" role="tablist" aria-label="Carousel Pagination">
+            <!-- 7 dots synced with active card -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS SPOTLIGHT -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="title-group">
+            <h2>New Studio Additions</h2>
+            <p>Fresh releases exploring ergonomic silhouettes and organic glazes</p>
+          </div>
+          <a href="shop.html?filter=new" class="btn-secondary">
+            <span>Explore All New</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="products-grid" id="new-arrivals-container">
+          <!-- Populated by script on DOM load -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         CUSTOMER REVIEWS SECTION
+         Infinite two-row marquee on golden bg
+    ======================================== -->
+    <section class="reviews-section" id="reviews-section" aria-label="Customer Reviews">
+      <div class="reviews-section-inner">
+
+        <!-- Section Header -->
+        <div class="reviews-header">
+          <span class="reviews-badge">WHAT PEOPLE SAY</span>
+          <h2 class="reviews-title">Loved by Thousands of Shoppers</h2>
+          <p class="reviews-subtitle">Real reviews from real customers who shop with us every day.</p>
+        </div>
+
+        <!-- ROW 1 — scrolls left -->
+        <div class="reviews-marquee-wrap">
+          <div class="reviews-track reviews-track--left">
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;Absolutely love shopping here! The product quality exceeded my expectations and delivery was lightning fast.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#E9C46A;">S</div>
+                <div class="review-author-info">
+                  <span class="review-name">Sarah Thompson</span>
+                  <span class="review-role">Project Manager</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;I was skeptical at first, but this store saved me hours of searching. The curated selection is a game-changer.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#90BE6D;">M</div>
+                <div class="review-author-info">
+                  <span class="review-name">Michael Chen</span>
+                  <span class="review-role">Software Developer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              <p class="review-text">&ldquo;The ability to find everything in one place is unmatched. It&rsquo;s like having a personal shopper 24/7.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#F4A261;">E</div>
+                <div class="review-author-info">
+                  <span class="review-name">Emily Rodriguez</span>
+                  <span class="review-role">Data Analyst</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;Best online shopping experience I&rsquo;ve had. The deals are real and the checkout process is seamless.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#9FA0FF;">A</div>
+                <div class="review-author-info">
+                  <span class="review-name">Alex Freeman</span>
+                  <span class="review-role">Business Owner</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;Returns are hassle-free and customer support actually responds. Rare to find this level of service online.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#DC9B9B;">J</div>
+                <div class="review-author-info">
+                  <span class="review-name">Jessica Wang</span>
+                  <span class="review-role">Interior Designer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;I love how the platform learns my preferences. Recommendations get better every visit &mdash; truly smart shopping.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#C0E1D2;">R</div>
+                <div class="review-author-info">
+                  <span class="review-name">Ryan Patel</span>
+                  <span class="review-role">Marketing Lead</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- DUPLICATE SET for seamless loop -->
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;Absolutely love shopping here! The product quality exceeded my expectations and delivery was lightning fast.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#E9C46A;">S</div>
+                <div class="review-author-info">
+                  <span class="review-name">Sarah Thompson</span>
+                  <span class="review-role">Project Manager</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;I was skeptical at first, but this store saved me hours of searching. The curated selection is a game-changer.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#90BE6D;">M</div>
+                <div class="review-author-info">
+                  <span class="review-name">Michael Chen</span>
+                  <span class="review-role">Software Developer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              <p class="review-text">&ldquo;The ability to find everything in one place is unmatched. It&rsquo;s like having a personal shopper 24/7.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#F4A261;">E</div>
+                <div class="review-author-info">
+                  <span class="review-name">Emily Rodriguez</span>
+                  <span class="review-role">Data Analyst</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;Best online shopping experience I&rsquo;ve had. The deals are real and the checkout process is seamless.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#9FA0FF;">A</div>
+                <div class="review-author-info">
+                  <span class="review-name">Alex Freeman</span>
+                  <span class="review-role">Business Owner</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;Returns are hassle-free and customer support actually responds. Rare to find this level of service online.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#DC9B9B;">J</div>
+                <div class="review-author-info">
+                  <span class="review-name">Jessica Wang</span>
+                  <span class="review-role">Interior Designer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;I love how the platform learns my preferences. Recommendations get better every visit &mdash; truly smart shopping.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#C0E1D2;">R</div>
+                <div class="review-author-info">
+                  <span class="review-name">Ryan Patel</span>
+                  <span class="review-role">Marketing Lead</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /.reviews-track ROW 1 -->
+        </div><!-- /.reviews-marquee-wrap ROW 1 -->
+
+        <!-- ROW 2 — scrolls right (reverse) -->
+        <div class="reviews-marquee-wrap">
+          <div class="reviews-track reviews-track--right">
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;I&rsquo;ve never seen a shopping platform this user-friendly. It integrated seamlessly into my daily routine from day one.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#9FA0FF;">D</div>
+                <div class="review-author-info">
+                  <span class="review-name">David Patel</span>
+                  <span class="review-role">IT Consultant</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;This shop has boosted my gifting game tenfold. The variety and quality are spot-on and so helpful!&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#DC9B9B;">O</div>
+                <div class="review-author-info">
+                  <span class="review-name">Olivia Harper</span>
+                  <span class="review-role">Marketing Specialist</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;The customer support and product range is phenomenal. It understands my needs and delivers results every single time.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#E9C46A;">J</div>
+                <div class="review-author-info">
+                  <span class="review-name">James Carter</span>
+                  <span class="review-role">Operations Manager</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              <p class="review-text">&ldquo;Shipping was faster than expected and the packaging was beautiful. This is my go-to store from now on.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#90BE6D;">P</div>
+                <div class="review-author-info">
+                  <span class="review-name">Priya Sharma</span>
+                  <span class="review-role">Lifestyle Blogger</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;The product descriptions are accurate and honest. No surprises when items arrive &mdash; exactly what was shown.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#F4A261;">T</div>
+                <div class="review-author-info">
+                  <span class="review-name">Tom Nguyen</span>
+                  <span class="review-role">Freelance Designer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;Flash sales and exclusive deals are genuinely good. I&rsquo;ve saved hundreds since I started shopping here.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#C0E1D2;">L</div>
+                <div class="review-author-info">
+                  <span class="review-name">Laura Kim</span>
+                  <span class="review-role">Financial Advisor</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- DUPLICATE SET for seamless loop -->
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;I&rsquo;ve never seen a shopping platform this user-friendly. It integrated seamlessly into my daily routine from day one.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#9FA0FF;">D</div>
+                <div class="review-author-info">
+                  <span class="review-name">David Patel</span>
+                  <span class="review-role">IT Consultant</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;This shop has boosted my gifting game tenfold. The variety and quality are spot-on and so helpful!&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#DC9B9B;">O</div>
+                <div class="review-author-info">
+                  <span class="review-name">Olivia Harper</span>
+                  <span class="review-role">Marketing Specialist</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;The customer support and product range is phenomenal. It understands my needs and delivers results every single time.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#E9C46A;">J</div>
+                <div class="review-author-info">
+                  <span class="review-name">James Carter</span>
+                  <span class="review-role">Operations Manager</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              <p class="review-text">&ldquo;Shipping was faster than expected and the packaging was beautiful. This is my go-to store from now on.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#90BE6D;">P</div>
+                <div class="review-author-info">
+                  <span class="review-name">Priya Sharma</span>
+                  <span class="review-role">Lifestyle Blogger</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;The product descriptions are accurate and honest. No surprises when items arrive &mdash; exactly what was shown.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#F4A261;">T</div>
+                <div class="review-author-info">
+                  <span class="review-name">Tom Nguyen</span>
+                  <span class="review-role">Freelance Designer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card" aria-hidden="true">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-text">&ldquo;Flash sales and exclusive deals are genuinely good. I&rsquo;ve saved hundreds since I started shopping here.&rdquo;</p>
+              <div class="review-author">
+                <div class="review-avatar" style="background:#C0E1D2;">L</div>
+                <div class="review-author-info">
+                  <span class="review-name">Laura Kim</span>
+                  <span class="review-role">Financial Advisor</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /.reviews-track ROW 2 -->
+        </div><!-- /.reviews-marquee-wrap ROW 2 -->
+
+      </div><!-- /.reviews-section-inner -->
+    </section>
+    <!-- /CUSTOMER REVIEWS SECTION -->
+
+  </main>
+
+  <!-- FOOTER (Section 17) -->
+  <!-- SITE FOOTER (From Reference Image - Deala Theme) -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      
+      <!-- Top Row: Brand Info & Live Stats -->
+      <div class="footer-top-row">
+        <!-- Brand Info -->
+        <div class="footer-brand-info">
+          <a href="index.html" class="footer-brand-logo-link" aria-label="MultiMart Home">
+            <img src="assets/images/logo.png" alt="MultiMart Everything In One Place" class="footer-brand-logo-img">
+          </a>
+          <p class="footer-brand-tagline">
+            We offer top deals, coupons, and cashback to help you save more
+          </p>
+        </div>
+
+        <!-- Right: 3 Stats Counters with Vertical Dividers & Count-Up Animation -->
+        <div class="footer-stats-wrap">
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="12450" data-suffix="+">12,450+</div>
+            <div class="stat-label">Total Coupons</div>
+          </div>
+          <div class="footer-stat-divider"></div>
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="8320" data-suffix="+">8,320+</div>
+            <div class="stat-label">Cashback Users</div>
+          </div>
+          <div class="footer-stat-divider"></div>
+          <div class="footer-stat-item">
+            <div class="stat-number count-up-stat" data-target="98000" data-suffix="+">98,000+</div>
+            <div class="stat-label">Deals Claimed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Divider Line -->
+      <div class="footer-divider-line"></div>
+
+      <!-- Middle 4 Columns Grid -->
+      <div class="footer-columns-grid">
+        
+        <!-- Column 1: Contact -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <a href="tel:3165550116" class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <span>(316) 555-0116</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:infodeala@demo.com" class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <span>infodeala@demo.com</span>
+              </a>
+            </li>
+            <li>
+              <div class="footer-contact-item">
+                <div class="footer-contact-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <span>123 Main Street, City, Country</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">About</a></li>
+            <li><a href="offers.html">Browse Coupon</a></li>
+            <li><a href="shop.html">Stores</a></li>
+            <li><a href="offers.html">Insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Categories -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Categories</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=fashion">Fashion</a></li>
+            <li><a href="shop.html?category=entertainment">Entertainment</a></li>
+            <li><a href="shop.html?category=electronics">Electronics</a></li>
+            <li><a href="shop.html?category=food">Dining</a></li>
+            <li><a href="shop.html?category=beauty">Beauty</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="footer-col footer-newsletter-col">
+          <h4 class="footer-col-title">Newsletter</h4>
+          <p class="footer-newsletter-desc">Subscribe our newsletter to get our latest update &amp; news</p>
+          <form class="footer-newsletter-capsule" onsubmit="event.preventDefault(); if(typeof showToast==='function') showToast('Thank you for subscribing!', 'success');">
+            <input type="email" placeholder="Email Address" required aria-label="Email Address">
+            <button type="submit" class="footer-newsletter-send-btn" aria-label="Subscribe">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar: Copyright & Payment Strip -->
+      <div class="footer-bottom-bar">
+        <div class="footer-copyright">
+          Copyright &copy; 2025 Deala. All rights reserved.
+        </div>
+        <div class="footer-payments-wrap">
+          <img src="assets/images/footer-payment-methods@2x.png" alt="Accepted Payment Methods: Discover, Visa, Mastercard, Diners, Amex, Stripe, Maestro, PayPal, Google Pay" class="footer-payment-img" width="242" height="19">
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       FLOATING SIDE SPIN & WIN DISCOUNT WHEEL (Section 6)
+       ========================================================================== -->
+  <aside class="spin-wheel-floating-trigger" id="spin-wheel-trigger" title="Try your luck & win instant discount!">
+    <svg class="trigger-wheel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+      <circle cx="12" cy="12" r="3" fill="var(--c-dusty-pink)"></circle>
+    </svg>
+    <span class="trigger-text">🎁 SPIN &amp; WIN</span>
+  </aside>
+
+  <!-- Spin Wheel Backdrop & Drawer -->
+  <div class="spin-wheel-backdrop" id="wheel-backdrop"></div>
+  <div class="spin-wheel-drawer" id="spin-wheel-drawer">
+    <div class="wheel-drawer-header">
+      <div>
+        <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 750; color: var(--c-periwinkle);">Exclusive Rewards</span>
+        <h3>Lucky Discount Wheel</h3>
+      </div>
+      <button class="wheel-drawer-close" id="spin-wheel-close" aria-label="Close Spin Wheel">&times;</button>
+    </div>
+
+    <div class="wheel-stage-wrap">
+      <div class="wheel-pointer"></div>
+      <canvas id="wheel-canvas" width="320" height="320"></canvas>
+    </div>
+
+    <div class="wheel-action-box">
+      <button class="btn-rocket wheel-spin-btn" id="wheel-spin-action">
+        <span>Spin To Win!</span>
+        <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p class="wheel-disclaimer">One guaranteed prize per session. Coupon applied directly at checkout.</p>
+    </div>
+  </div>
+
+  <!-- Celebratory Winning Modal & Confetti Canvas -->
+  <div class="wheel-win-modal" id="wheel-win-modal">
+    <canvas class="wheel-confetti-canvas" id="wheel-confetti-canvas"></canvas>
+    <div class="wheel-win-card">
+      <div class="win-icon-burst">🎉</div>
+      <h2>Congratulations!</h2>
+      <p id="win-coupon-desc" style="color: var(--c-muted); font-size: 1.05rem; margin-bottom: 10px;">You unlocked 20% OFF!</p>
+      
+      <div class="win-coupon-display">
+        <span class="win-coupon-code" id="win-coupon-code">PRODEX20</span>
+      </div>
+
+      <button class="btn-rocket win-copy-btn" id="win-coupon-copy-btn">
+        <span>Copy Coupon &amp; Apply</span>
+        <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+
+      <div style="margin-top: 16px;">
+        <button class="btn-secondary" id="win-modal-close" style="width: 100%;">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SEARCH BAR OVERLAY (Section 4 - Reference Image 1)
+       ========================================================================== -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-modal-container">
+      <div class="search-header-bar">
+        <div class="search-bar-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <input type="text" id="search-main-input" class="search-main-input" placeholder="Search handcrafted artifacts, acoustics, ceramics..." autocomplete="off">
+        <button class="search-clear-btn" id="search-input-clear" aria-label="Clear Search Input">&times;</button>
+        <button class="search-close-btn" id="search-overlay-close">ESC</button>
+      </div>
+
+      <div class="search-modal-body">
+        <div id="search-pre-query-area">
+          <div id="search-recent-box"></div>
+          <div id="search-suggestions-box"></div>
+        </div>
+        <div id="search-live-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SHOPPING CART SLIDE-OVER DRAWER (Section 13)
+       ========================================================================== -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Your Bag</h3>
+      <button class="cart-drawer-close" id="cart-drawer-close" aria-label="Close Bag">&times;</button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div id="cart-drawer-empty" class="cart-drawer-empty">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <h4>Your shopping bag is empty</h4>
+        <p>Explore our curated releases and discover timeless design.</p>
+        <a href="shop.html" class="btn-rocket" onclick="Cart.closeDrawer()">
+          <span>Start Browsing</span>
+          <svg class="btn-arrow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div id="cart-drawer-items"></div>
+    </div>
+
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="drawer-coupon-box">
+        <input type="text" id="drawer-coupon-input" placeholder="Promo coupon code..." aria-label="Coupon code">
+        <button id="drawer-coupon-btn">Apply</button>
+      </div>
+
+      <div class="drawer-totals-box">
+        <div class="drawer-totals-row">
+          <span>Subtotal</span>
+          <span id="drawer-subtotal">$0</span>
+        </div>
+        <div class="drawer-totals-row" id="drawer-discount-row" style="display: none; color: var(--c-dusty-pink);">
+          <span>Discount</span>
+          <span id="drawer-discount">-$0</span>
+        </div>
+        <div class="drawer-totals-row">
+          <span>Shipping</span>
+          <span style="font-weight: 600; color: var(--c-dark);">Calculated at Checkout</span>
+        </div>
+        <div class="drawer-totals-row highlight">
+          <span>Estimated Total</span>
+          <span id="drawer-total">$0</span>
+        </div>
+      </div>
+
+      <a href="cart.html" class="btn-rocket cart-drawer-checkout-btn">
+        <span>Proceed to Checkout</span>
+        <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       QUICK VIEW PRODUCT MODAL (Section 12)
+       ========================================================================== -->
+  <div class="quick-view-modal" id="quick-view-modal">
+    <div class="qv-modal-box">
+      <button class="qv-close-btn" id="quick-view-close" aria-label="Close Quick View">&times;</button>
+      <div id="quick-view-body"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       WALLET MODAL (Matching Reference Header Wallet)
+       ========================================================================== -->
+  <div class="wallet-modal" id="wallet-modal">
+    <div class="wallet-modal-backdrop" id="wallet-modal-backdrop"></div>
+    <div class="wallet-modal-card">
+      <div class="wallet-modal-header">
+        <div class="wallet-title-wrap">
+          <span class="wallet-badge-bubble">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#78AC4D">
+              <rect x="2" y="4" width="20" height="16" rx="4" fill="#78AC4D"></rect>
+              <path d="M17 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z" fill="#FFFFFF"></path>
+              <path d="M2 9h20" stroke="#FFFFFF" stroke-width="1.5"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>MultiMart Wallet</h3>
+            <p>Store Credits &amp; Exclusive Vouchers</p>
+          </div>
+        </div>
+        <button type="button" class="wallet-close-btn" id="wallet-close-btn">&times;</button>
+      </div>
+      <div class="wallet-balance-box">
+        <span class="wallet-bal-label">Active Store Credit</span>
+        <div class="wallet-bal-amount">$1000.00</div>
+        <div class="wallet-coins-pill">✨ 500 MultiMart Coins Ready to Redeem</div>
+      </div>
+      <div class="wallet-coupons-sec">
+        <h4>Available Discount Vouchers</h4>
+        <div class="wallet-coupons-grid">
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">MAHEE10</span>
+              <span class="voucher-desc">10% OFF Storewide</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="MINT10">Apply</button>
+          </div>
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">NICETEAM</span>
+              <span class="voucher-desc">Free Express Carbon-Neutral Shipping</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="FREESHIP">Apply</button>
+          </div>
+          <div class="wallet-voucher-card">
+            <div class="voucher-info">
+              <span class="voucher-code">BHAVANI25</span>
+              <span class="voucher-desc">$25 OFF Orders above $150</span>
+            </div>
+            <button type="button" class="btn-voucher-apply" data-code="PRODEX25">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MOBILE NAVIGATION DRAWER
+       ========================================================================== -->
+  <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+  <div class="mobile-menu-drawer" id="mobile-menu-drawer">
+    <div class="mobile-drawer-header">
+      <img src="assets/images/logo.png" alt="MultiMart" style="height: 28px;">
+      <button class="wheel-drawer-close" id="mobile-menu-close">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="shop.html" class="mobile-nav-link">Shop All</a>
+      <a href="shop.html?filter=new" class="mobile-nav-link">New Arrivals</a>
+      <a href="shop.html?filter=bestseller" class="mobile-nav-link">Best Sellers</a>
+      <a href="offers.html" class="mobile-nav-link">Offers &amp; Deals</a>
+      <a href="wishlist.html" class="mobile-nav-link">Saved Wishlist</a>
+      <a href="cart.html" class="mobile-nav-link">Shopping Bag</a>
+    </nav>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/popup.js"></script>
+
+  <script>
+    // Populate Featured (Trending Essentials) and New Arrivals grids on Homepage
+    document.addEventListener("DOMContentLoaded", () => {
+      const featContainer = document.getElementById("featured-products-container");
+      if (featContainer && typeof PRODUCTS !== "undefined") {
+        const featured = PRODUCTS.filter(p => p.isFeatured).slice(0, 8);
+        featContainer.innerHTML = featured.map((p, idx) => {
+          return typeof createTrendingCardHTML === "function" 
+            ? createTrendingCardHTML(p, idx) 
+            : createProductCardHTML(p);
+        }).join("");
+      }
+
+      const newContainer = document.getElementById("new-arrivals-container");
+      if (newContainer && typeof PRODUCTS !== "undefined") {
+        const newItems = PRODUCTS.filter(p => p.isNew || p.badgeType === 'new').slice(0, 8);
+        const displayItems = newItems.length >= 4 ? newItems : PRODUCTS.slice(4, 12);
+        newContainer.innerHTML = displayItems.map(p => createProductCardHTML(p)).join("");
+      }
+
+      // Re-initialize tilt and wishlist on dynamically injected cards
+      if (typeof MotionEngine !== "undefined") {
+        MotionEngine.initCardTilt();
+      }
+      if (typeof Wishlist !== "undefined") {
+        Wishlist.syncHeartButtons();
+      }
+    });
+  </script>
+</body>
+</html>
