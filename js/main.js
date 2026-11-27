@@ -987,6 +987,30 @@ const TopCategoriesManager = {
       badge: "Immersive Audio",
       productIds: ["p1", "p11", "p6", "p4"],
       description: "Flagship studio ANC headphones, spatial audio earbuds, and resonance sound docks"
+    },
+    sports: {
+      title: "Sports & Active Performance",
+      badge: "Active Gear",
+      productIds: ["p17", "p8", "p11", "p5"],
+      description: "Lightweight knit runners, weatherproof active packs, and sweat-resistant wireless audio"
+    },
+    shoe: {
+      title: "Footwear & Studio Runners",
+      badge: "Step In Style",
+      productIds: ["p17", "p8", "p5"],
+      description: "Breathable 3D-knit architectural sneakers and everyday studio footwear"
+    },
+    jewelry: {
+      title: "Jewelry & Minimalist Timepieces",
+      badge: "Fine Craft",
+      productIds: ["p5", "p13", "p15"],
+      description: "Precision Swiss Bauhaus watches, brushed brass accents, and sculptural studio pieces"
+    },
+    fitness: {
+      title: "Fitness & Mindful Recovery",
+      badge: "Wellness & Gear",
+      productIds: ["p17", "p11", "p12", "p4"],
+      description: "Performance knit trainers, IPX7 waterproof workout earbuds, and ergonomic essentials"
     }
   },
 
@@ -1011,6 +1035,23 @@ const TopCategoriesManager = {
 
     // Render default active category ("top_deals")
     this.renderCategoryProducts(this.activeCategory, false);
+
+    // Bind clicks on the infinite hero category strip items
+    const stripItems = document.querySelectorAll(".category-strip-item");
+    stripItems.forEach(item => {
+      item.addEventListener("click", (e) => {
+        e.preventDefault();
+        const catKey = item.getAttribute("data-strip-category");
+        if (!catKey) return;
+
+        // Highlight clicked strip items (both primary & duplicate)
+        stripItems.forEach(s => s.classList.toggle("is-active", s.getAttribute("data-strip-category") === catKey));
+
+        // Update Top Categories showcase & scroll smoothly to it
+        this.selectCategory(catKey);
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
   },
 
   selectCategory(catKey) {
