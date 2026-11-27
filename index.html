@@ -1423,7 +1423,11 @@
       if (newContainer && typeof PRODUCTS !== "undefined") {
         const newItems = PRODUCTS.filter(p => p.isNew || p.badgeType === 'new').slice(0, 8);
         const displayItems = newItems.length >= 4 ? newItems : PRODUCTS.slice(4, 12);
-        newContainer.innerHTML = displayItems.map(p => createProductCardHTML(p)).join("");
+        newContainer.innerHTML = displayItems.map(p => {
+          return typeof createStudioAdditionCardHTML === "function"
+            ? createStudioAdditionCardHTML(p)
+            : createProductCardHTML(p);
+        }).join("");
       }
 
       // Re-initialize tilt and wishlist on dynamically injected cards

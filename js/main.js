@@ -194,6 +194,50 @@ function createTrendingCardHTML(p, index = 0) {
 }
 window.createTrendingCardHTML = createTrendingCardHTML;
 
+/**
+ * Generates clean minimalist white-framed product card HTML
+ * matching the user reference image for "New Studio Additions".
+ */
+function createStudioAdditionCardHTML(p) {
+  const isWishlisted = typeof Wishlist !== "undefined" && Wishlist.has(p.id);
+  const formattedPrice = Number(p.price || 0).toLocaleString();
+  const descText = p.shortDesc || p.description || "";
+
+  return `
+    <div class="studio-card tilt-card" data-product-id="${p.id}" data-category="${p.categorySlug}">
+      <div class="studio-card-media">
+        <a href="product.html?id=${p.id}" class="studio-card-img-link" aria-label="${p.name}">
+          <img class="studio-card-img" src="${p.images[0]}" alt="${p.name}" loading="lazy">
+        </a>
+        <button class="studio-wishlist-btn ${isWishlisted ? 'active' : ''}" data-wishlist-id="${p.id}" type="button" aria-label="Save ${p.name} to Wishlist" title="Save to Wishlist">
+          <svg class="heart-icon" width="18" height="18" viewBox="0 0 24 24" fill="${isWishlisted ? '#EF4444' : 'none'}" stroke="${isWishlisted ? '#EF4444' : '#ffffff'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="studio-card-body">
+        <h3 class="studio-card-title">
+          <a href="product.html?id=${p.id}" title="${p.name}">${p.name}</a>
+        </h3>
+        <p class="studio-card-desc">${descText}</p>
+        <div class="studio-card-footer">
+          <span class="studio-card-price">$ ${formattedPrice}</span>
+          <button class="studio-add-btn btn-add-cart" data-product-id="${p.id}" type="button" aria-label="Add ${p.name} to cart">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>ADD TO CART</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+window.createStudioAdditionCardHTML = createStudioAdditionCardHTML;
+
 /* ==========================================================================
    ADVANTAGES BANNER SLIDER (Section 7 - Reference Image 3)
    ========================================================================== */
